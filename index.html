@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Scafu — Just Us Two 💖</title>
+  <title>Scafu — Scafu🦊💗🐼</title>
 
   <!-- Friendly Rounded Google Fonts: Fredoka (display/branding) & Nunito (chat messages) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -162,13 +162,6 @@
   <section id="signin-screen" class="hidden fixed inset-0 z-40 overflow-y-auto flex items-center justify-center p-4 sm:p-6">
     <div class="w-full max-w-md rounded-[32px] bg-white/82 backdrop-blur-2xl border-2 border-[#FFD0E7] shadow-[0_24px_65px_rgba(255,77,148,0.22)] p-6 sm:p-8 animate-fade-slide-up my-auto">
 
-      <!-- Demo Mode Subtle Badge (Hidden automatically once real Firebase keys are pasted) -->
-      <div id="demo-mode-badge" class="hidden mb-5 px-3.5 py-2 rounded-2xl bg-[#FFF5FA] border border-[#FFB3D9] text-center">
-        <p class="text-[11px] font-bold text-[#DB1969] leading-snug">
-          ✨ Demo Mode — paste your Firebase config in the code to go live
-        </p>
-      </div>
-
       <!-- Glowing Heart Logo & Subtitle -->
       <div class="text-center mb-6">
         <div class="w-16 h-16 mx-auto rounded-full glossy-pink flex items-center justify-center relative animate-gentle-bob mb-3 shadow-[0_0_28px_rgba(255,46,130,0.45)]">
@@ -238,20 +231,6 @@
         </button>
       </form>
 
-      <!-- One-Click Demo Preview Fallback (Only visible when MY_FIREBASE_CONFIG has placeholder keys) -->
-      <div id="demo-enter-wrap" class="hidden mt-5 pt-4 border-t border-[#FFE8F3] text-center space-y-2.5">
-        <button
-          id="enter-demo-btn"
-          type="button"
-          class="w-full py-3 px-5 rounded-full bg-[#FFE8F3] hover:bg-[#FFD0E7] border-2 border-[#FFB3D9] text-[#DB1969] font-display font-bold text-sm flex items-center justify-center gap-2 bouncy"
-        >
-          <span>Enter Demo Preview 💕</span>
-        </button>
-        <p class="text-[11px] font-medium text-[#A66A8A]">
-          Try replies, photos, and voice notes right now without setting up Firebase.
-        </p>
-      </div>
-
       <p class="text-center text-[11px] font-semibold text-[#A66A8A] mt-5">
         Private couple space • Invite-only accounts 🔒
       </p>
@@ -299,21 +278,8 @@
         </div>
       </div>
 
-      <!-- Right: Demo Partner Toggle (Demo Only) + Search + Settings + Sign Out -->
+      <!-- Right: Search + Settings + Sign Out -->
       <div class="flex items-center gap-1.5 shrink-0">
-        <!-- Visible ONLY in Demo Mode -->
-        <button
-          id="demo-switch-btn"
-          type="button"
-          class="hidden px-2.5 sm:px-3 py-2 rounded-full bg-[#FFE8F3] hover:bg-[#FFD0E7] border border-[#FFB3D9] text-[11px] sm:text-xs font-bold text-[#DB1969] items-center gap-1.5 bouncy"
-          title="Test sending messages as your partner (Demo Mode only)"
-        >
-          <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M7 16V4m0 0L3 8m4-4l4 4m6 0v12m0 0l4-4m-4 4l-4-4"/>
-          </svg>
-          <span class="hidden sm:inline">Test As Partner</span>
-        </button>
-
         <!-- Search Toggle -->
         <button
           id="toggle-search-btn"
@@ -546,13 +512,6 @@
           </div>
         </div>
 
-        <!-- Load Sample Thread Button -->
-        <div class="pt-1">
-          <button id="settings-sample-btn" type="button" class="w-full py-2.5 px-4 rounded-full bg-[#FFE8F3] hover:bg-[#FFD0E7] border border-[#FFB3D9] text-xs font-bold text-[#DB1969] flex items-center justify-center gap-1.5 bouncy">
-            <span>Load Sample Thread 💖</span>
-          </button>
-        </div>
-
         <!-- Footer Buttons -->
         <div class="flex items-center justify-end gap-2 pt-2 border-t border-[#FFE8F3]">
           <button type="button" data-close-modal="settings-modal" class="px-4 py-2 rounded-full text-xs font-bold text-[#7D3B5E] hover:bg-[#FFE8F3]">Cancel</button>
@@ -626,7 +585,9 @@
       setDoc,
       updateDoc,
       deleteDoc,
-      onSnapshot
+      onSnapshot,
+      writeBatch,
+      serverTimestamp
     } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 
     // =========================================================================
@@ -642,7 +603,7 @@
     };
 
     // =========================================================================
-    // 1. CONSTANTS & DEMO IDENTITY DEFINITIONS
+    // 1. CONSTANTS
     // =========================================================================
     const QUICK_REACTIONS = ['❤️', '🥰', '💋', '🎀', '✨', '🥺'];
     const WAVEFORM_BARS = 32;
@@ -651,39 +612,20 @@
     const MAX_IMAGE_DATAURL_CHARS = 350000; // <350KB base64 data URL
     const MAX_VOICE_DATAURL_CHARS = 395000; // <400KB base64 data URL
 
-    const DEMO_ACCOUNTS = {
-      me: { uid: 'demo-uid-me', email: 'me@scafu.love' },
-      partner: { uid: 'demo-uid-partner', email: 'love@scafu.love' }
-    };
-
     // =========================================================================
     // 2. APPLICATION STATE
     // =========================================================================
-    const isFirebaseConfigured = Boolean(
-      MY_FIREBASE_CONFIG &&
-      MY_FIREBASE_CONFIG.apiKey &&
-      MY_FIREBASE_CONFIG.apiKey !== 'YOUR_API_KEY' &&
-      MY_FIREBASE_CONFIG.projectId &&
-      MY_FIREBASE_CONFIG.projectId !== 'YOUR_PROJECT_ID'
-    );
-
     const state = {
-      isDemoMode: !isFirebaseConfigured,
-      inDemoChat: false,
-      demoActiveKey: 'me', // 'me' | 'partner' (used ONLY in Demo Mode)
-
       currentUser: null,   // { uid, email }
-      // Nicknames map keyed by uid (in Firestore couple/settings) plus fallback labels
+      // Nicknames map keyed by uid (in Firestore couple/settings) plus fallback label
       settings: {
-        displayNames: {
-          'demo-uid-me': 'Me',
-          'demo-uid-partner': 'My Love'
-        },
+        displayNames: {},
         partnerFallback: 'My Love'
       },
 
       messages: [],
       searchQuery: '',
+      isMarkingSeen: false,
 
       // Composer Staging
       replyingTo: null,    // { id, senderUid, senderName, snippet, mediaType, duration, imageThumb }
@@ -725,7 +667,6 @@
 
       // Sign In Screen
       signinScreen: document.getElementById('signin-screen'),
-      demoModeBadge: document.getElementById('demo-mode-badge'),
       signinError: document.getElementById('signin-error'),
       signinErrorText: document.getElementById('signin-error-text'),
       signinForm: document.getElementById('signin-form'),
@@ -736,8 +677,6 @@
       pwEyeClosed: document.getElementById('pw-eye-closed'),
       signinSubmitBtn: document.getElementById('signin-submit-btn'),
       signinSubmitLabel: document.getElementById('signin-submit-label'),
-      demoEnterWrap: document.getElementById('demo-enter-wrap'),
-      enterDemoBtn: document.getElementById('enter-demo-btn'),
 
       // Main Chat Shell
       chatShell: document.getElementById('chat-shell'),
@@ -747,7 +686,6 @@
       statusDot: document.getElementById('status-dot'),
       headerStatusText: document.getElementById('header-status-text'),
 
-      demoSwitchBtn: document.getElementById('demo-switch-btn'),
       toggleSearchBtn: document.getElementById('toggle-search-btn'),
       openSettingsBtn: document.getElementById('open-settings-btn'),
       signoutBtn: document.getElementById('signout-btn'),
@@ -793,7 +731,6 @@
       settingsModeNote: document.getElementById('settings-mode-note'),
       settingsMyName: document.getElementById('settings-my-name'),
       settingsPartnerName: document.getElementById('settings-partner-name'),
-      settingsSampleBtn: document.getElementById('settings-sample-btn'),
 
       // Lightbox & Delete Modal
       lightboxModal: document.getElementById('lightbox-modal'),
@@ -974,14 +911,11 @@
 
     function getPartnerUid() {
       const myUid = state.currentUser?.uid;
-      if (state.isDemoMode) {
-        return state.demoActiveKey === 'me' ? DEMO_ACCOUNTS.partner.uid : DEMO_ACCOUNTS.me.uid;
-      }
       // Look for the other partner's UID from settings or existing messages
       const otherSettingUid = Object.keys(state.settings.displayNames).find(k => k && k !== myUid);
       if (otherSettingUid) return otherSettingUid;
-      const otherMsg = state.messages.find(m => m.senderUid && m.senderUid !== myUid);
-      return otherMsg ? otherMsg.senderUid : null;
+      const otherMsg = state.messages.find(m => (m.senderUid || m.senderId) && (m.senderUid || m.senderId) !== myUid);
+      return otherMsg ? (otherMsg.senderUid || otherMsg.senderId) : null;
     }
 
     function getPartnerDisplayName() {
@@ -1002,194 +936,32 @@
       return fallbackName || getPartnerDisplayName();
     }
 
-    // Generates a playable romantic music-box chime WAV (base64 Data URL)
-    function createRomanticVoiceMailWav() {
-      const sampleRate = 16000;
-      const durationSec = 3.2;
-      const numSamples = Math.floor(sampleRate * durationSec);
-      const buffer = new ArrayBuffer(44 + numSamples);
-      const view = new DataView(buffer);
-
-      const writeStr = (offset, str) => {
-        for (let i = 0; i < str.length; i++) view.setUint8(offset + i, str.charCodeAt(i));
-      };
-      writeStr(0, 'RIFF');
-      view.setUint32(4, 36 + numSamples, true);
-      writeStr(8, 'WAVE');
-      writeStr(12, 'fmt ');
-      view.setUint32(16, 16, true);
-      view.setUint16(20, 1, true);
-      view.setUint16(22, 1, true);
-      view.setUint32(24, sampleRate, true);
-      view.setUint32(28, sampleRate, true);
-      view.setUint16(32, 1, true);
-      view.setUint16(34, 8, true);
-      writeStr(36, 'data');
-      view.setUint32(40, numSamples, true);
-
-      const melody = [
-        { freq: 349.23, start: 0.05 },
-        { freq: 440.00, start: 0.35 },
-        { freq: 523.25, start: 0.65 },
-        { freq: 659.25, start: 0.95 },
-        { freq: 783.99, start: 1.30 },
-        { freq: 659.25, start: 1.75 },
-        { freq: 523.25, start: 2.15 }
-      ];
-
-      for (let i = 0; i < numSamples; i++) {
-        const t = i / sampleRate;
-        let sample = 0;
-        for (const n of melody) {
-          if (t >= n.start) {
-            const dt = t - n.start;
-            const env = Math.min(1, dt / 0.03) * Math.exp(-dt * 2.6);
-            sample += (Math.sin(2 * Math.PI * n.freq * dt) * 0.72 + Math.sin(2 * Math.PI * n.freq * 2 * dt) * 0.18) * env * 0.32;
-          }
-        }
-        const clamped = Math.max(-0.95, Math.min(0.95, sample));
-        view.setUint8(44 + i, Math.floor((clamped * 0.5 + 0.5) * 255));
-      }
-
-      const bytes = new Uint8Array(buffer);
-      let binary = '';
-      for (let i = 0; i < bytes.byteLength; i++) binary += String.fromCharCode(bytes[i]);
-      return 'data:audio/wav;base64,' + btoa(binary);
-    }
-
-    // Generates a cute Bubblegum Pink heart card JPEG + thumbnail for the sample love thread
-    function createCuteHeartArtworkImage() {
-      const canvas = document.createElement('canvas');
-      canvas.width = 720;
-      canvas.height = 460;
-      const ctx = canvas.getContext('2d');
-
-      const bgGrad = ctx.createLinearGradient(0, 0, 720, 460);
-      bgGrad.addColorStop(0, '#FFE4F2');
-      bgGrad.addColorStop(0.5, '#FFB8DE');
-      bgGrad.addColorStop(1, '#E9D5FF');
-      ctx.fillStyle = bgGrad;
-      ctx.fillRect(0, 0, 720, 460);
-
-      const glow = ctx.createRadialGradient(360, 205, 20, 360, 205, 220);
-      glow.addColorStop(0, 'rgba(255, 255, 255, 0.85)');
-      glow.addColorStop(0.55, 'rgba(255, 133, 192, 0.35)');
-      glow.addColorStop(1, 'rgba(255, 133, 192, 0)');
-      ctx.fillStyle = glow;
-      ctx.fillRect(0, 0, 720, 460);
-
-      const drawHeart = (cx, cy, size, fill, alpha = 1) => {
-        ctx.save();
-        ctx.globalAlpha = alpha;
-        ctx.translate(cx, cy);
-        ctx.beginPath();
-        const topH = size * 0.3;
-        ctx.moveTo(0, topH);
-        ctx.bezierCurveTo(0, 0, -size / 2, 0, -size / 2, topH);
-        ctx.bezierCurveTo(-size / 2, (size + topH) / 2, 0, (size + topH) / 1.15, 0, size);
-        ctx.bezierCurveTo(0, (size + topH) / 1.15, size / 2, (size + topH) / 2, size / 2, topH);
-        ctx.bezierCurveTo(size / 2, 0, 0, 0, 0, topH);
-        ctx.closePath();
-        ctx.fillStyle = fill;
-        ctx.fill();
-        ctx.restore();
-      };
-
-      [
-        [110, 95, 36, '#FF85C0', 0.5],
-        [610, 88, 42, '#FF4D94', 0.42],
-        [145, 340, 28, '#FFFFFF', 0.7],
-        [590, 325, 34, '#FF85C0', 0.55],
-        [210, 120, 20, '#FFFFFF', 0.8],
-        [520, 135, 22, '#FF2E82', 0.35]
-      ].forEach(([x, y, s, c, a]) => drawHeart(x, y, s, c, a));
-
-      const heartGrad = ctx.createLinearGradient(280, 90, 440, 290);
-      heartGrad.addColorStop(0, '#FF85C0');
-      heartGrad.addColorStop(0.45, '#FF4D94');
-      heartGrad.addColorStop(1, '#FF2E82');
-      ctx.save();
-      ctx.shadowColor = 'rgba(255, 46, 130, 0.38)';
-      ctx.shadowBlur = 28;
-      ctx.shadowOffsetY = 12;
-      drawHeart(360, 100, 175, heartGrad, 1);
-      ctx.restore();
-
-      ctx.save();
-      ctx.fillStyle = 'rgba(255, 255, 255, 0.42)';
-      ctx.beginPath();
-      ctx.ellipse(318, 152, 22, 11, -0.55, 0, Math.PI * 2);
-      ctx.fill();
-      ctx.restore();
-
-      ctx.save();
-      ctx.fillStyle = 'rgba(255, 255, 255, 0.9)';
-      ctx.beginPath();
-      ctx.roundRect(145, 330, 430, 74, 37);
-      ctx.fill();
-      ctx.strokeStyle = '#FFB3D9';
-      ctx.lineWidth = 3;
-      ctx.stroke();
-
-      ctx.fillStyle = '#4A1533';
-      ctx.font = '700 26px "Fredoka", "Nunito", sans-serif';
-      ctx.textAlign = 'center';
-      ctx.textBaseline = 'middle';
-      ctx.fillText('Just Us Two on Scafu!', 360, 368);
-      ctx.restore();
-
-      const dataUrl = canvas.toDataURL('image/jpeg', 0.72);
-
-      const tCanvas = document.createElement('canvas');
-      tCanvas.width = 64;
-      tCanvas.height = 41;
-      tCanvas.getContext('2d').drawImage(canvas, 0, 0, 64, 41);
-      const thumbUrl = tCanvas.toDataURL('image/jpeg', 0.55);
-
-      return { dataUrl, thumbUrl, width: 720, height: 460 };
-    }
-
     // =========================================================================
-    // 6. FIREBASE AUTHENTICATION & FIRESTORE SUBSCRIPTIONS
+    // 6. FIREBASE AUTHENTICATION, FIRESTORE SUBSCRIPTIONS & SEEN RECEIPTS
     // =========================================================================
     function initAuthAndApp() {
-      if (isFirebaseConfigured) {
-        try {
-          const app = initializeApp(MY_FIREBASE_CONFIG);
-          auth = getAuth(app);
-          db = getFirestore(app);
-          state.isDemoMode = false;
+      try {
+        const app = initializeApp(MY_FIREBASE_CONFIG);
+        auth = getAuth(app);
+        db = getFirestore(app);
 
-          // Hide Demo Mode UI completely when real Firebase config is active
-          dom.demoModeBadge.classList.add('hidden');
-          dom.demoEnterWrap.classList.add('hidden');
-          dom.demoSwitchBtn.classList.add('hidden');
-
-          // Persistent session listener
-          onAuthStateChanged(auth, (user) => {
-            dom.authLoading.classList.add('hidden');
-            if (user) {
-              state.currentUser = { uid: user.uid, email: user.email || '' };
-              enterChatView();
-            } else {
-              state.currentUser = null;
-              teardownRealtimeListeners();
-              showSignInView();
-            }
-          });
-        } catch (err) {
-          console.error('Firebase init error:', err);
+        // Persistent session listener
+        onAuthStateChanged(auth, (user) => {
           dom.authLoading.classList.add('hidden');
-          showSignInView();
-          showSigninError('Firebase config error. Double-check MY_FIREBASE_CONFIG.');
-        }
-      } else {
-        // Placeholder config detected -> show Demo Mode badge & Enter Demo Preview button
-        state.isDemoMode = true;
+          if (user) {
+            state.currentUser = { uid: user.uid, email: user.email || '' };
+            enterChatView();
+          } else {
+            state.currentUser = null;
+            teardownRealtimeListeners();
+            showSignInView();
+          }
+        });
+      } catch (err) {
+        console.error('Firebase init error:', err);
         dom.authLoading.classList.add('hidden');
-        dom.demoModeBadge.classList.remove('hidden');
-        dom.demoEnterWrap.classList.remove('hidden');
         showSignInView();
+        showSigninError('Firebase initialization error. Please refresh and try again.');
       }
     }
 
@@ -1215,22 +987,43 @@
       dom.signinScreen.classList.add('hidden');
       dom.chatShell.classList.remove('hidden');
 
-      if (state.isDemoMode) {
-        dom.demoSwitchBtn.classList.remove('hidden');
-        dom.demoSwitchBtn.classList.add('flex');
-        dom.statusDot.className = 'absolute -bottom-0.5 -right-0.5 w-3.5 h-3.5 rounded-full bg-[#FF4D94] border-2 border-white';
-        dom.headerStatusText.textContent = 'Demo';
-      } else {
-        dom.demoSwitchBtn.classList.add('hidden');
-        dom.demoSwitchBtn.classList.remove('flex');
-        dom.statusDot.className = 'absolute -bottom-0.5 -right-0.5 w-3.5 h-3.5 rounded-full bg-emerald-400 border-2 border-white shadow-[0_0_8px_rgba(52,211,153,0.85)]';
-        dom.headerStatusText.textContent = 'Live';
-        subscribeToFirestore();
-      }
+      dom.statusDot.className = 'absolute -bottom-0.5 -right-0.5 w-3.5 h-3.5 rounded-full bg-emerald-400 border-2 border-white shadow-[0_0_8px_rgba(52,211,153,0.85)]';
+      dom.headerStatusText.textContent = 'Live';
 
+      subscribeToFirestore();
       renderHeader();
       renderMessages();
       scrollToBottom(false);
+    }
+
+    // Batch-mark unread partner messages as seen when the chat tab is visible
+    async function markPartnerMessagesAsSeen() {
+      if (!db || !state.currentUser || state.isMarkingSeen) return;
+      if (document.visibilityState !== 'visible') return;
+
+      const myUid = state.currentUser.uid;
+      const unreadPartnerMsgs = state.messages.filter((msg) => {
+        const sender = msg.senderId || msg.senderUid;
+        return sender && sender !== myUid && !msg.seen;
+      });
+
+      if (unreadPartnerMsgs.length === 0) return;
+
+      state.isMarkingSeen = true;
+      try {
+        const batch = writeBatch(db);
+        unreadPartnerMsgs.forEach((msg) => {
+          batch.update(doc(db, 'messages', msg.id), {
+            seen: true,
+            seenAt: serverTimestamp()
+          });
+        });
+        await batch.commit();
+      } catch (err) {
+        console.warn('Could not mark messages as seen:', err);
+      } finally {
+        state.isMarkingSeen = false;
+      }
     }
 
     function subscribeToFirestore() {
@@ -1275,6 +1068,9 @@
           renderHeader();
           renderMessages();
           if (nearBottom) scrollToBottom(true);
+
+          // Automatically mark partner's unread messages as seen
+          markPartnerMessagesAsSeen();
         },
         (err) => {
           console.error('Messages sync error:', err);
@@ -1284,41 +1080,35 @@
     }
 
     // =========================================================================
-    // 7. CRUD OPERATIONS (Firestore + Demo Mode In-Memory)
+    // 7. CRUD OPERATIONS (Firestore)
     // =========================================================================
     async function persistMessage(payload) {
-      if (!state.currentUser) return null;
+      if (!state.currentUser || !db) return null;
 
       const msg = {
         ...payload,
-        senderUid: payload.senderUid || state.currentUser.uid,
-        senderEmail: payload.senderEmail || state.currentUser.email,
-        senderName: payload.senderName || getMyDisplayName(),
-        createdAt: payload.createdAt || Date.now()
+        senderId: state.currentUser.uid,
+        senderUid: state.currentUser.uid,
+        senderEmail: state.currentUser.email,
+        senderName: getMyDisplayName(),
+        seen: false,
+        seenAt: null,
+        createdAt: Date.now()
       };
 
-      if (!state.isDemoMode && db) {
-        try {
-          const docRef = await addDoc(collection(db, 'messages'), msg);
-          scrollToBottom(true);
-          return docRef.id;
-        } catch (err) {
-          console.error('Send message failed:', err);
-          showToast('Could not send message. Check Firestore rules or media size.', 'error');
-          return null;
-        }
-      } else {
-        const localId = 'demo-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6);
-        state.messages.push({ id: localId, ...msg });
-        state.messages.sort((a, b) => (a.createdAt || 0) - (b.createdAt || 0));
-        renderMessages();
+      try {
+        const docRef = await addDoc(collection(db, 'messages'), msg);
         scrollToBottom(true);
-        return localId;
+        return docRef.id;
+      } catch (err) {
+        console.error('Send message failed:', err);
+        showToast('Could not send message. Check Firestore rules or media size.', 'error');
+        return null;
       }
     }
 
     async function persistToggleReaction(msgId, emoji, triggerEl = null) {
-      if (!state.currentUser) return;
+      if (!state.currentUser || !db) return;
       const target = state.messages.find(m => m.id === msgId);
       if (!target) return;
 
@@ -1337,16 +1127,11 @@
 
       if (added && triggerEl) spawnHeartBurst(triggerEl, emoji);
 
-      if (!state.isDemoMode && db) {
-        try {
-          await updateDoc(doc(db, 'messages', msgId), { reactions });
-        } catch (err) {
-          console.error('Reaction update error:', err);
-          showToast('Could not update reaction', 'error');
-        }
-      } else {
-        target.reactions = reactions;
-        renderMessages();
+      try {
+        await updateDoc(doc(db, 'messages', msgId), { reactions });
+      } catch (err) {
+        console.error('Reaction update error:', err);
+        showToast('Could not update reaction', 'error');
       }
     }
 
@@ -1359,18 +1144,12 @@
 
       if (state.playingMsgId === msgId) stopActiveAudio();
 
-      if (!state.isDemoMode && db) {
-        try {
-          await deleteDoc(doc(db, 'messages', msgId));
-          showToast('Message deleted', 'info');
-        } catch (err) {
-          console.error('Delete message error:', err);
-          showToast('Could not delete message', 'error');
-        }
-      } else {
-        state.messages = state.messages.filter(m => m.id !== msgId);
-        renderMessages();
+      try {
+        await deleteDoc(doc(db, 'messages', msgId));
         showToast('Message deleted', 'info');
+      } catch (err) {
+        console.error('Delete message error:', err);
+        showToast('Could not delete message', 'error');
       }
     }
 
@@ -1385,7 +1164,7 @@
       state.settings.displayNames = updatedNames;
       state.settings.partnerFallback = partnerName;
 
-      if (!state.isDemoMode && db && state.currentUser) {
+      if (db && state.currentUser) {
         try {
           await setDoc(
             doc(db, 'couple', 'settings'),
@@ -1396,94 +1175,15 @@
             },
             { merge: true }
           );
-          showToast('Nicknames saved to cloud! 💖', 'success');
+          showToast('Nicknames saved! 💖', 'success');
         } catch (err) {
           console.error('Save settings failed:', err);
-          showToast('Saved locally (could not write couple/settings)', 'info');
+          showToast('Could not save nicknames to cloud.', 'error');
         }
-      } else {
-        showToast('Nicknames updated! 💖', 'success');
       }
 
       renderHeader();
       renderMessages();
-    }
-
-    // One-click Sample Love Thread (text + clickable quoted reply + pink heart card + playable voice note)
-    async function seedSampleLoveThread(triggerEl = null) {
-      if (!state.currentUser) return;
-
-      const now = Date.now();
-      const artwork = createCuteHeartArtworkImage();
-      const myUid = state.currentUser.uid;
-      const myEmail = state.currentUser.email;
-      const myName = getMyDisplayName();
-
-      const partnerUid = getPartnerUid() || 'sample-partner-uid';
-      const partnerEmail = state.isDemoMode
-        ? (state.demoActiveKey === 'me' ? DEMO_ACCOUNTS.partner.email : DEMO_ACCOUNTS.me.email)
-        : 'partner@scafu.love';
-      const partnerName = getPartnerDisplayName();
-
-      const msg1Text = 'Hey love! Miss you already 🥺 Tap any message to reply, send cute pics, or leave me a voice note!';
-      const msg1Id = await persistMessage({
-        senderUid: partnerUid,
-        senderEmail: partnerEmail,
-        senderName: partnerName,
-        type: 'text',
-        text: msg1Text,
-        replyTo: null,
-        reactions: { '❤️': [myUid] },
-        createdAt: now - 160000
-      });
-
-      await persistMessage({
-        senderUid: partnerUid,
-        senderEmail: partnerEmail,
-        senderName: partnerName,
-        type: 'image',
-        text: 'Made this little bubblegum card for us 🎀 Tap it to view full-screen!',
-        imageUrl: artwork.dataUrl,
-        imageThumb: artwork.thumbUrl,
-        imageMeta: { width: artwork.width, height: artwork.height },
-        replyTo: null,
-        reactions: { '🥰': [myUid], '🎀': [partnerUid] },
-        createdAt: now - 110000
-      });
-
-      await persistMessage({
-        senderUid: myUid,
-        senderEmail: myEmail,
-        senderName: myName,
-        type: 'text',
-        text: 'You are literally the sweetest!! Click my quoted reply above to jump right back and watch it glow hot pink ✨',
-        replyTo: msg1Id ? {
-          id: msg1Id,
-          senderUid: partnerUid,
-          senderName: partnerName,
-          snippet: msg1Text.slice(0, 75),
-          mediaType: 'text'
-        } : null,
-        reactions: { '💋': [partnerUid] },
-        createdAt: now - 60000
-      });
-
-      await persistMessage({
-        senderUid: partnerUid,
-        senderEmail: partnerEmail,
-        senderName: partnerName,
-        type: 'voice',
-        text: '',
-        audioUrl: createRomanticVoiceMailWav(),
-        audioDuration: 3.2,
-        waveform: [0.22, 0.42, 0.65, 0.84, 0.72, 0.56, 0.78, 0.94, 0.88, 0.66, 0.54, 0.82, 0.96, 0.85, 0.70, 0.58, 0.76, 0.90, 0.78, 0.62, 0.48, 0.68, 0.80, 0.64, 0.50, 0.42, 0.55, 0.46, 0.34, 0.28, 0.22, 0.18],
-        replyTo: null,
-        reactions: { '❤️': [myUid], '✨': [myUid] },
-        createdAt: now - 20000
-      });
-
-      if (triggerEl) spawnHeartBurst(triggerEl, '💖');
-      showToast('Sample Love Thread loaded!', 'success');
     }
 
     // =========================================================================
@@ -2008,7 +1708,7 @@
     function renderHeader() {
       const partnerName = getPartnerDisplayName();
       dom.headerPartnerName.textContent = partnerName;
-      dom.headerPartnerEmoji.textContent = state.isDemoMode && state.demoActiveKey === 'partner' ? '💖' : '🎀';
+      dom.headerPartnerEmoji.textContent = '🎀';
       dom.messageInput.placeholder = `Message ${partnerName}...`;
     }
 
@@ -2049,14 +1749,12 @@
         } else {
           dom.messagesViewport.innerHTML = `
             <div class="h-full flex flex-col items-center justify-center text-center px-6 py-12 max-w-sm mx-auto">
-              <div class="w-16 h-16 rounded-full glossy-pink flex items-center justify-center text-3xl mb-4 animate-gentle-bob">💌</div>
-              <h3 class="font-display text-xl font-bold text-[#4A1533]">Just You &amp; ${escapeHtml(getPartnerDisplayName())}</h3>
-              <p class="text-xs sm:text-sm font-medium text-[#7D3B5E] mt-2 leading-relaxed">
-                This private space is exclusively for the two of you. Send sweet texts, drop cute photos, reply to specific messages, or record voice notes.
-              </p>
-              <button id="seed-sample-btn" type="button" class="mt-6 px-5 py-3 rounded-full glossy-pink text-xs sm:text-sm font-display font-semibold text-white bouncy">
-                Load Sample Thread 💖
-              </button>
+              <div class="w-16 h-16 rounded-full glossy-pink flex items-center justify-center text-white mb-4 animate-gentle-bob shadow-[0_10px_28px_rgba(255,46,130,0.35)]">
+                <svg class="w-8 h-8" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+                </svg>
+              </div>
+              <p class="font-display text-lg font-bold text-[#4A1533]">Start your private conversation 💕</p>
             </div>
           `;
         }
@@ -2238,7 +1936,7 @@
               </div>
             </div>
             ${isOutgoing ? `
-              <button type="button" data-delete-msg="${escapeHtml(msg.id)}" class="p-1.5 rounded-full text-[#7D3B5E] hover:text-white hover:bg-[#FF2E82] transition-colors" title="Delete" aria-label="Delete">
+              <button type="button" data-delete-msg="${escapeHtml(msg.id)}" class="p-1.5 rounded-full text-[#7D3B5E] hover:text-[#FF2E82] hover:bg-[#FFF0F5] transition-colors" title="Delete message" aria-label="Delete message">
                 <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
                   <polyline points="3 6 5 6 21 6"/>
                   <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>
@@ -2248,12 +1946,17 @@
           </div>
         `;
 
+        // Outgoing Read Receipt & Timestamp Meta Row
+        const seenBadgeHtml = msg.seen === true
+          ? `<span class="inline-flex items-center gap-0.5 font-extrabold text-[#FF2E82] drop-shadow-[0_0_6px_rgba(255,46,130,0.38)]" title="Seen">✓✓ Seen</span>`
+          : `<span class="font-bold text-[#A66A8A]/80" title="Sent">✓</span>`;
+
         htmlParts.push(`
           <div data-message-id="${escapeHtml(msg.id)}" class="group flex flex-col ${isOutgoing ? 'items-end' : 'items-start'} ${isGrouped ? 'mt-1.5' : 'mt-4'}">
             ${!isGrouped ? `
               <div class="flex items-center gap-2 mb-1 px-1.5 ${isOutgoing ? 'flex-row-reverse' : ''}">
                 <span class="text-xs font-bold ${isOutgoing ? 'text-[#DB1969]' : 'text-[#4A1533]'}">${escapeHtml(senderLabel)}</span>
-                <span class="text-[10px] font-semibold text-[#A66A8A] tabular-nums">${formatTime(msg.createdAt || Date.now())}</span>
+                ${!isOutgoing ? `<span class="text-[10px] font-semibold text-[#A66A8A] tabular-nums">${formatTime(msg.createdAt || Date.now())}</span>` : ''}
               </div>
             ` : ''}
 
@@ -2276,6 +1979,12 @@
                   ${replyHtml}
                   ${bodyHtml}
                 </div>
+                ${isOutgoing ? `
+                  <div class="flex items-center justify-end gap-1.5 mt-1 px-1.5 text-[10px] tabular-nums">
+                    <span class="font-semibold text-[#A66A8A]">${formatTime(msg.createdAt || Date.now())}</span>
+                    ${seenBadgeHtml}
+                  </div>
+                ` : ''}
                 ${reactionsHtml}
               </div>
 
@@ -2385,11 +2094,6 @@
         return;
       }
 
-      if (state.isDemoMode) {
-        showSigninError('Firebase keys are not set yet. Tap "Enter Demo Preview 💕" below to test Scafu now!');
-        return;
-      }
-
       dom.signinSubmitBtn.disabled = true;
       dom.signinSubmitLabel.textContent = 'Signing in...';
 
@@ -2406,35 +2110,13 @@
       }
     });
 
-    // One-Click Demo Preview Entry (Only active when Firebase config is placeholder)
-    dom.enterDemoBtn.addEventListener('click', () => {
-      if (!state.isDemoMode) return;
-      state.inDemoChat = true;
-      state.demoActiveKey = 'me';
-      state.currentUser = { ...DEMO_ACCOUNTS.me };
-      spawnHeartBurst(dom.enterDemoBtn, '💕');
-      enterChatView();
-      showToast('Entered Demo Preview — try Load Sample Thread!', 'success');
-    });
-
-    // Demo-Only "Test As Partner" Toggle
-    dom.demoSwitchBtn.addEventListener('click', (e) => {
-      if (!state.isDemoMode) return;
-      state.demoActiveKey = state.demoActiveKey === 'me' ? 'partner' : 'me';
-      state.currentUser = { ...DEMO_ACCOUNTS[state.demoActiveKey] };
-      renderHeader();
-      renderMessages();
-      spawnHeartBurst(e.currentTarget, state.demoActiveKey === 'partner' ? '🎀' : '💖');
-      showToast(`Testing as ${getMyDisplayName()}`, 'info');
-    });
-
     // Sign Out
     dom.signoutBtn.addEventListener('click', async () => {
       stopActiveAudio();
       clearReplyState();
       clearStagedImage();
 
-      if (!state.isDemoMode && auth) {
+      if (auth) {
         try {
           await signOut(auth);
           showToast('Signed out safely 💕', 'info');
@@ -2442,11 +2124,16 @@
           console.error('Sign out error:', err);
           showToast('Could not sign out', 'error');
         }
-      } else {
-        state.inDemoChat = false;
-        state.currentUser = null;
-        showSignInView();
-        showToast('Exited Demo Preview', 'info');
+      }
+    });
+
+    // Real-time Seen Receipt Triggers when returning to the tab or window
+    window.addEventListener('focus', () => {
+      markPartnerMessagesAsSeen();
+    });
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState === 'visible') {
+        markPartnerMessagesAsSeen();
       }
     });
 
@@ -2476,18 +2163,11 @@
 
     // Header: Profile & Settings Modal
     dom.openSettingsBtn.addEventListener('click', () => {
-      dom.settingsUserEmail.textContent = state.currentUser?.email || 'Demo User';
-      dom.settingsModeNote.textContent = state.isDemoMode
-        ? '✨ Demo Preview Mode (paste MY_FIREBASE_CONFIG to go live)'
-        : '🟢 Live Cloud Firestore Sync active';
+      dom.settingsUserEmail.textContent = state.currentUser?.email || '';
+      dom.settingsModeNote.textContent = '🟢 Live Cloud Firestore Sync active';
       dom.settingsMyName.value = getMyDisplayName();
       dom.settingsPartnerName.value = getPartnerDisplayName();
       dom.settingsModal.classList.remove('hidden');
-    });
-
-    dom.settingsSampleBtn.addEventListener('click', async () => {
-      dom.settingsModal.classList.add('hidden');
-      await seedSampleLoveThread(dom.openSettingsBtn);
     });
 
     dom.settingsForm.addEventListener('submit', async (e) => {
@@ -2522,12 +2202,6 @@
 
     // Delegated Message Viewport Actions
     dom.messagesViewport.addEventListener('click', (e) => {
-      const seedBtn = e.target.closest('#seed-sample-btn');
-      if (seedBtn) {
-        seedSampleLoveThread(seedBtn);
-        return;
-      }
-
       const jumpBtn = e.target.closest('[data-jump-to]');
       if (jumpBtn) {
         jumpToMessage(jumpBtn.dataset.jumpTo);
