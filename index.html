@@ -2,336 +2,282 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>Scafu — Scafu🦊💗🐼</title>
 
-  <!-- Friendly Rounded Google Fonts: Fredoka (display/branding) & Nunito (chat messages) -->
+  <!-- Google Fonts: Fredoka (Display) & Nunito (Body) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet" />
 
-  <!-- Tailwind CSS CDN -->
+  <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
       theme: {
         extend: {
           fontFamily: {
-            sans: ['Nunito', 'system-ui', '-apple-system', 'sans-serif'],
-            display: ['Fredoka', 'Nunito', 'sans-serif'],
+            display: ['Fredoka', 'sans-serif'],
+            sans: ['Nunito', 'sans-serif'],
           },
           keyframes: {
-            hotPinkFlash: {
-              '0%': { boxShadow: '0 0 0 0 rgba(255, 46, 130, 0.92), 0 0 26px rgba(255, 77, 148, 0.72)', transform: 'scale(1.02)' },
-              '40%': { boxShadow: '0 0 0 10px rgba(255, 46, 130, 0.25), 0 0 36px rgba(255, 46, 130, 0.48)', transform: 'scale(1.01)' },
-              '100%': { boxShadow: '0 0 0 0 rgba(255, 46, 130, 0)', transform: 'scale(1)' }
-            },
             fadeSlideUp: {
-              '0%': { opacity: '0', transform: 'translateY(10px) scale(0.98)' },
-              '100%': { opacity: '1', transform: 'translateY(0) scale(1)' }
-            },
-            toastPop: {
-              '0%': { opacity: '0', transform: 'translateY(-12px) scale(0.92)' },
-              '65%': { opacity: '1', transform: 'translateY(2px) scale(1.02)' },
-              '100%': { opacity: '1', transform: 'translateY(0) scale(1)' }
-            },
-            gentleBob: {
-              '0%, 100%': { transform: 'translateY(0px)' },
-              '50%': { transform: 'translateY(-4px)' }
+              '0%': { opacity: '0', transform: 'translateY(10px) scale(0.97)' },
+              '100%': { opacity: '1', transform: 'translateY(0) scale(1)' },
             },
             floatHeart: {
-              '0%': { transform: 'translateY(108vh) translateX(0px) rotate(0deg) scale(0.8)', opacity: '0' },
-              '12%': { opacity: '0.42' },
-              '50%': { transform: 'translateY(50vh) translateX(22px) rotate(12deg) scale(1)', opacity: '0.32' },
-              '85%': { opacity: '0.25' },
-              '100%': { transform: 'translateY(-12vh) translateX(-18px) rotate(-14deg) scale(0.9)', opacity: '0' }
-            }
+              '0%': { transform: 'translateY(105vh) rotate(0deg) scale(0.8)', opacity: '0' },
+              '12%': { opacity: '0.32' },
+              '85%': { opacity: '0.26' },
+              '100%': { transform: 'translateY(-12vh) rotate(24deg) scale(1.15)', opacity: '0' },
+            },
+            heartBurst: {
+              '0%': { transform: 'translate(-50%, -50%) scale(0.4)', opacity: '1' },
+              '100%': { transform: 'translate(calc(-50% + var(--tx)), calc(-50% + var(--ty))) scale(1.25)', opacity: '0' },
+            },
+            highlightPulse: {
+              '0%, 100%': { boxShadow: '0 0 0 0 rgba(255, 46, 130, 0)' },
+              '25%, 65%': { boxShadow: '0 0 0 6px rgba(255, 46, 130, 0.55)' },
+            },
           },
           animation: {
-            'hot-pink-flash': 'hotPinkFlash 1.7s ease-out',
             'fade-slide-up': 'fadeSlideUp 0.24s cubic-bezier(0.22, 1, 0.36, 1) forwards',
-            'toast-pop': 'toastPop 0.32s cubic-bezier(0.22, 1, 0.36, 1) forwards',
-            'gentle-bob': 'gentleBob 3s ease-in-out infinite',
-          }
-        }
-      }
+            'highlight-pulse': 'highlightPulse 1.5s ease-in-out',
+          },
+        },
+      },
     };
   </script>
 
   <style>
-    /* Soft pastel bubblegum pink-to-lavender backdrop */
+    /* Custom Bubblegum Pink & Love Utility Styles */
     html, body {
-      font-family: 'Nunito', system-ui, -apple-system, sans-serif;
-      background: linear-gradient(135deg, #FFF5FA 0%, #FFEAF4 48%, #F6EAFF 100%);
+      height: 100%;
+      margin: 0;
+      padding: 0;
+      font-family: 'Nunito', sans-serif;
+      background: linear-gradient(135deg, #FFE4F2 0%, #FFF0F8 45%, #F5E6FF 100%);
       color: #4A1533;
-      overscroll-behavior: none;
+      overflow: hidden;
+      -webkit-tap-highlight-color: transparent;
     }
 
-    /* Bubblegum pink scrollbars */
+    .glossy-pink {
+      background: linear-gradient(135deg, #FF5CA8 0%, #FF2E82 55%, #DB1969 100%);
+      box-shadow: 0 8px 20px rgba(255, 46, 130, 0.32), inset 0 1px 1px rgba(255, 255, 255, 0.45);
+    }
+
+    .glossy-pink:hover {
+      filter: brightness(1.05);
+    }
+
+    .bouncy {
+      transition: transform 0.16s cubic-bezier(0.34, 1.56, 0.64, 1), filter 0.15s ease;
+    }
+
+    .bouncy:active {
+      transform: scale(0.93);
+    }
+
+    /* Drifting Background Hearts */
+    .bg-heart {
+      position: fixed;
+      pointer-events: none;
+      z-index: 0;
+      user-select: none;
+      animation: floatHeart linear infinite;
+    }
+
+    /* Heart-Burst Particle */
+    .burst-particle {
+      position: fixed;
+      pointer-events: none;
+      z-index: 100;
+      font-size: 16px;
+      animation: heartBurst 0.72s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    /* Soft Scrollbar */
     ::-webkit-scrollbar {
       width: 6px;
       height: 6px;
     }
     ::-webkit-scrollbar-track {
-      background: rgba(255, 179, 217, 0.14);
-      border-radius: 9999px;
+      background: transparent;
     }
     ::-webkit-scrollbar-thumb {
-      background: rgba(255, 133, 192, 0.58);
+      background: rgba(255, 117, 181, 0.45);
       border-radius: 9999px;
     }
     ::-webkit-scrollbar-thumb:hover {
-      background: rgba(255, 77, 148, 0.82);
+      background: rgba(255, 46, 130, 0.65);
     }
 
-    /* Hot-pink highlight ring when scrolling to a quoted parent message */
-    .message-highlight-ring {
-      animation: hotPinkFlash 1.75s ease-out;
-      outline: 3px solid #FF2E82;
-      outline-offset: 4px;
-    }
-
-    /* Ambient floating translucent background hearts */
-    .bg-heart {
-      position: absolute;
-      bottom: -10vh;
-      pointer-events: none;
-      user-select: none;
-      animation-name: floatHeart;
-      animation-timing-function: linear;
-      animation-iteration-count: infinite;
-      will-change: transform, opacity;
-    }
-
-    /* Floating heart-burst particles on send or react */
-    .heart-burst-particle {
-      position: fixed;
-      pointer-events: none;
-      z-index: 120;
-      user-select: none;
-      will-change: transform, opacity;
-      transition: transform 0.85s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.85s ease-out;
-    }
-
-    /* Glossy bubblegum pink pill surface */
-    .glossy-pink {
-      background: linear-gradient(145deg, #FF75B5 0%, #FF4D94 52%, #FF2E82 100%);
-      box-shadow: 0 8px 22px -4px rgba(255, 46, 130, 0.42), inset 0 1px 1px rgba(255, 255, 255, 0.55);
-    }
-    .glossy-pink:hover {
-      background: linear-gradient(145deg, #FF85C0 0%, #FF559B 50%, #F21E75 100%);
-      box-shadow: 0 10px 26px -4px rgba(255, 46, 130, 0.55), inset 0 1px 2px rgba(255, 255, 255, 0.65);
-    }
-
-    /* Bouncy pill button micro-interaction */
-    .bouncy {
-      transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.2s ease, background-color 0.2s ease;
-    }
-    .bouncy:hover {
-      transform: translateY(-1.5px) scale(1.02);
-    }
-    .bouncy:active {
-      transform: translateY(0px) scale(0.95);
+    /* Chat Wallpaper Surface */
+    #chat-scroll-area {
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      transition: background 0.35s ease;
     }
   </style>
 </head>
+<body class="h-[100dvh] w-full flex items-center justify-center sm:p-4 select-none">
 
-<body class="h-dvh w-full overflow-hidden flex items-center justify-center text-[#4A1533] selection:bg-[#FFB3D9]/60 selection:text-[#4A1533] relative">
-
-  <!-- Ambient Drifting Background Hearts -->
-  <div id="floating-hearts-layer" class="fixed inset-0 overflow-hidden pointer-events-none z-0" aria-hidden="true"></div>
-
-  <!-- Toast Notification Stack -->
-  <div id="toast-container" class="fixed top-4 right-4 z-[110] flex flex-col gap-2 pointer-events-none max-w-[90vw] sm:max-w-sm"></div>
+  <!-- Drifting Pastel Hearts Layer -->
+  <div id="floating-hearts-layer" class="fixed inset-0 overflow-hidden pointer-events-none z-0"></div>
 
   <!-- ===================================================================== -->
-  <!-- INITIAL AUTH CHECKING SPLASH                                          -->
+  <!-- SIGN IN SCREEN (Firebase Email & Password)                            -->
   <!-- ===================================================================== -->
-  <div id="auth-loading" class="fixed inset-0 z-50 flex flex-col items-center justify-center p-6">
-    <div class="w-16 h-16 rounded-full glossy-pink flex items-center justify-center animate-gentle-bob shadow-lg mb-3">
-      <svg class="w-8 h-8 text-white" viewBox="0 0 24 24" fill="currentColor">
-        <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
-      </svg>
+  <div id="auth-screen" class="relative z-20 w-full max-w-md mx-4 rounded-[2rem] bg-white/85 backdrop-blur-xl border-2 border-[#FFD0E7] shadow-[0_24px_70px_rgba(255,46,130,0.22)] p-7 sm:p-8 animate-fade-slide-up">
+    <div class="flex flex-col items-center text-center mb-6">
+      <div class="w-16 h-16 rounded-3xl glossy-pink flex items-center justify-center text-3xl text-white mb-3 rotate-[-4deg]">
+        💖
+      </div>
+      <h1 class="font-display font-bold text-3xl tracking-tight text-[#4A1533]">Scafu</h1>
+      <p class="text-xs font-bold uppercase tracking-widest text-[#C2105B] mt-1">Just Us Two • 🦊 & 🐼</p>
     </div>
-    <p class="font-display font-bold text-base text-[#7D3B5E]">Opening Scafu...</p>
+
+    <form id="login-form" class="space-y-4">
+      <div>
+        <label for="login-email" class="block text-xs font-bold text-[#7D3B5E] mb-1.5 ml-1">Email</label>
+        <input
+          id="login-email"
+          type="email"
+          required
+          autocomplete="email"
+          placeholder="lichu@scafu.app"
+          class="w-full px-4 py-3 rounded-2xl bg-[#FFF5FA] border-2 border-[#FFD0E7] focus:border-[#FF2E82] focus:outline-none text-sm font-semibold text-[#4A1533] placeholder-[#B67E9B] transition-colors"
+        />
+      </div>
+
+      <div>
+        <label for="login-password" class="block text-xs font-bold text-[#7D3B5E] mb-1.5 ml-1">Password</label>
+        <div class="relative">
+          <input
+            id="login-password"
+            type="password"
+            required
+            autocomplete="current-password"
+            placeholder="••••••••"
+            class="w-full px-4 py-3 pr-11 rounded-2xl bg-[#FFF5FA] border-2 border-[#FFD0E7] focus:border-[#FF2E82] focus:outline-none text-sm font-semibold text-[#4A1533] placeholder-[#B67E9B] transition-colors"
+          />
+          <button
+            id="toggle-password-btn"
+            type="button"
+            class="absolute right-3 top-1/2 -translate-y-1/2 p-1.5 text-[#9B597B] hover:text-[#FF2E82] transition-colors"
+            aria-label="Toggle password visibility"
+          >
+            <svg id="eye-icon-open" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+              <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+            </svg>
+            <svg id="eye-icon-closed" class="w-5 h-5 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.543-7a9.97 9.97 0 011.563-3.029m5.858.908a3 3 0 114.243 4.243M9.878 9.878l4.242 4.242M9.88 9.88l-3.29-3.29m7.532 7.532l3.29 3.29M3 3l3.59 3.59m0 0A9.953 9.953 0 0112 5c4.478 0 8.268 2.943 9.543 7a10.025 10.025 0 01-4.132 5.411m0 0L21 21" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <div id="login-error" class="hidden px-4 py-2.5 rounded-2xl bg-[#FFE3EE] border border-[#FF85B8] text-xs font-bold text-[#B80D53]"></div>
+
+      <button
+        id="login-submit-btn"
+        type="submit"
+        class="w-full py-3.5 rounded-full glossy-pink text-white font-display font-semibold text-base tracking-wide bouncy flex items-center justify-center gap-2"
+      >
+        <span>Sign In</span>
+        <span>💕</span>
+      </button>
+    </form>
   </div>
 
   <!-- ===================================================================== -->
-  <!-- ROMANTIC FROSTED-GLASS EMAIL & PASSWORD SIGN IN SCREEN                -->
+  <!-- MAIN 1-ON-1 CHAT CONTAINER                                            -->
   <!-- ===================================================================== -->
-  <section id="signin-screen" class="hidden fixed inset-0 z-40 overflow-y-auto flex items-center justify-center p-4 sm:p-6">
-    <div class="w-full max-w-md rounded-[32px] bg-white/82 backdrop-blur-2xl border-2 border-[#FFD0E7] shadow-[0_24px_65px_rgba(255,77,148,0.22)] p-6 sm:p-8 animate-fade-slide-up my-auto">
-
-      <!-- Glowing Heart Logo & Subtitle -->
-      <div class="text-center mb-6">
-        <div class="w-16 h-16 mx-auto rounded-full glossy-pink flex items-center justify-center relative animate-gentle-bob mb-3 shadow-[0_0_28px_rgba(255,46,130,0.45)]">
-          <span class="absolute top-2.5 left-3.5 w-3.5 h-2 rounded-full bg-white/55 rotate-[-25deg]"></span>
-          <svg class="w-8 h-8 text-white drop-shadow-sm" viewBox="0 0 24 24" fill="currentColor">
-            <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
-          </svg>
-        </div>
-        <h1 class="font-display font-bold text-3xl text-[#4A1533] tracking-tight flex items-center justify-center gap-1.5">
-          <span>Scafu</span>
-          <span class="text-xl" aria-hidden="true">💖</span>
-        </h1>
-        <p class="text-sm font-semibold text-[#7D3B5E] mt-1">Just the two of us 💕</p>
+  <div
+    id="app-shell"
+    class="hidden relative z-10 w-full h-[100dvh] sm:h-[92dvh] sm:max-w-2xl flex flex-col bg-white/85 backdrop-blur-xl sm:rounded-[2rem] border-0 sm:border-2 border-[#FFD0E7] shadow-[0_24px_70px_rgba(255,46,130,0.20)] overflow-hidden"
+  >
+    <!-- Drag-and-Drop Photo Overlay -->
+    <div id="drop-overlay" class="hidden absolute inset-0 z-40 bg-[#FF2E82]/20 backdrop-blur-sm border-4 border-dashed border-[#FF2E82] sm:rounded-[2rem] flex flex-col items-center justify-center pointer-events-none">
+      <div class="px-6 py-4 rounded-3xl bg-white/95 shadow-xl text-center">
+        <div class="text-3xl mb-1">📸💕</div>
+        <p class="font-display font-bold text-base text-[#4A1533]">Drop photo to send</p>
       </div>
+    </div>
 
-      <!-- Inline Error Box -->
-      <div id="signin-error" class="hidden mb-4 px-4 py-2.5 rounded-2xl bg-[#FFF0F4] border border-[#FF4D94]/50 text-xs font-bold text-[#B30F52] flex items-center gap-2 animate-fade-slide-up">
-        <span class="text-sm shrink-0">🥺</span>
-        <span id="signin-error-text" class="leading-snug">Invalid email or password.</span>
-      </div>
-
-      <!-- Email & Password Sign In Form (No Public Sign Up) -->
-      <form id="signin-form" class="space-y-4">
-        <div>
-          <label for="signin-email" class="block text-xs font-bold text-[#7D3B5E] mb-1.5 pl-1">Email Address</label>
-          <input
-            id="signin-email"
-            type="email"
-            required
-            autocomplete="email"
-            placeholder="you@example.com"
-            class="w-full px-4 py-3 rounded-full bg-[#FFF5FA] border-2 border-[#FFB3D9] focus:border-[#FF2E82] focus:ring-2 focus:ring-[#FFB3D9]/50 focus:outline-none text-sm font-bold text-[#4A1533] placeholder-[#A66A8A]"
-          />
-        </div>
-
-        <div>
-          <label for="signin-password" class="block text-xs font-bold text-[#7D3B5E] mb-1.5 pl-1">Password</label>
-          <div class="relative flex items-center">
-            <input
-              id="signin-password"
-              type="password"
-              required
-              autocomplete="current-password"
-              placeholder="Enter your password"
-              class="w-full pl-4 pr-11 py-3 rounded-full bg-[#FFF5FA] border-2 border-[#FFB3D9] focus:border-[#FF2E82] focus:ring-2 focus:ring-[#FFB3D9]/50 focus:outline-none text-sm font-bold text-[#4A1533] placeholder-[#A66A8A]"
-            />
-            <button id="toggle-pw-btn" type="button" class="absolute right-2.5 p-2 rounded-full text-[#A66A8A] hover:text-[#FF2E82] hover:bg-white transition-colors" title="Show or hide password" aria-label="Toggle password visibility">
-              <svg id="pw-eye-open" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
-                <circle cx="12" cy="12" r="3"/>
-              </svg>
-              <svg id="pw-eye-closed" class="hidden w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/>
-                <line x1="1" y1="1" x2="23" y2="23"/>
-              </svg>
-            </button>
+    <!-- Top Header -->
+    <header class="shrink-0 px-4 py-3 bg-white/90 backdrop-blur-md border-b border-[#FFE0EF] flex items-center justify-between gap-2 z-20">
+      <div class="flex items-center gap-3 min-w-0">
+        <div class="relative shrink-0">
+          <div id="header-partner-avatar" class="w-11 h-11 rounded-full glossy-pink flex items-center justify-center text-xl text-white border-2 border-white shadow-md">
+            🐼
           </div>
+          <span class="absolute bottom-0 right-0 w-3 h-3 rounded-full bg-emerald-400 border-2 border-white"></span>
         </div>
-
-        <button
-          id="signin-submit-btn"
-          type="submit"
-          class="w-full py-3.5 px-6 rounded-full glossy-pink text-white font-display font-bold text-base tracking-wide flex items-center justify-center gap-2 bouncy mt-1 disabled:opacity-60 disabled:pointer-events-none"
-        >
-          <span id="signin-submit-label">Sign In</span>
-          <span>💖</span>
-        </button>
-      </form>
-
-      <p class="text-center text-[11px] font-semibold text-[#A66A8A] mt-5">
-        Private couple space • Invite-only accounts 🔒
-      </p>
-    </div>
-  </section>
-
-  <!-- ===================================================================== -->
-  <!-- SINGLE PRIVATE 1-ON-1 CHAT CONTAINER (max-width: 720px, NO SIDEBAR)   -->
-  <!-- ===================================================================== -->
-  <main id="chat-shell" class="hidden relative z-10 w-full h-dvh md:max-w-[720px] md:h-[calc(100dvh-1.5rem)] md:my-3 flex flex-col bg-white/62 backdrop-blur-2xl md:rounded-[32px] md:border-2 md:border-[#FFD0E7] md:shadow-[0_24px_65px_rgba(255,77,148,0.18)] overflow-hidden">
-
-    <!-- Cute Pink Drag-and-Drop Overlay -->
-    <div id="dropzone-overlay" class="hidden absolute inset-0 z-50 bg-[#FFF5FA]/88 backdrop-blur-md flex items-center justify-center p-6 pointer-events-none">
-      <div class="w-full max-w-sm rounded-3xl border-2 border-dashed border-[#FF4D94] bg-white/95 p-9 text-center shadow-[0_20px_50px_rgba(255,77,148,0.25)]">
-        <div class="w-16 h-16 mx-auto mb-4 rounded-full glossy-pink flex items-center justify-center text-white text-2xl animate-bounce">
-          🎀
-        </div>
-        <h3 class="font-display text-xl font-bold text-[#4A1533]">Drop your cute photo here!</h3>
-        <p class="text-sm font-medium text-[#7D3B5E] mt-1">Auto-compressed JPEG for fast, free syncing</p>
-      </div>
-    </div>
-
-    <!-- Compact Top Couple Header -->
-    <header class="px-3.5 sm:px-5 py-3 flex items-center justify-between gap-2 border-b border-[#FFD0E7]/85 bg-white/78 backdrop-blur-xl z-20 shrink-0 shadow-[0_4px_18px_rgba(255,133,192,0.08)]">
-      <!-- Left: Partner Avatar, Name & Heart Status Badge -->
-      <div class="flex items-center gap-2.5 sm:gap-3 min-w-0">
-        <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-full glossy-pink text-white font-display font-bold text-base flex items-center justify-center shrink-0 relative border-2 border-white">
-          <span id="header-partner-emoji">🎀</span>
-          <span id="status-dot" class="absolute -bottom-0.5 -right-0.5 w-3.5 h-3.5 rounded-full bg-emerald-400 border-2 border-white shadow-[0_0_8px_rgba(52,211,153,0.85)]"></span>
-        </div>
-
         <div class="min-w-0">
-          <div class="flex items-center gap-1.5">
-            <h1 id="header-partner-name" class="font-display font-bold text-base sm:text-lg text-[#4A1533] truncate leading-tight">My Love</h1>
-            <span class="text-sm shrink-0" aria-hidden="true">💖</span>
-          </div>
-          <div class="flex items-center gap-1.5 text-[11px] font-bold text-[#7D3B5E]">
-            <span id="header-status-text">Live</span>
-            <span>•</span>
-            <span>Scafu</span>
-          </div>
+          <h2 id="header-partner-name" class="font-display font-bold text-base sm:text-lg text-[#4A1533] truncate leading-tight">
+            My Love
+          </h2>
+          <p id="header-status-text" class="text-[11px] font-bold text-[#9B597B] truncate">
+            Live • Scafu
+          </p>
         </div>
       </div>
 
-      <!-- Right: Wallpaper + Search + Settings + Sign Out -->
+      <!-- Header Action Buttons -->
       <div class="flex items-center gap-1.5 shrink-0">
-        <!-- Wallpaper Picker Toggle -->
+        <!-- Wallpaper Picker Button -->
         <button
           id="open-wallpaper-btn"
           type="button"
-          class="p-2.5 rounded-full bg-white/90 hover:bg-[#FFE8F3] border border-[#FFD0E7] text-[#7D3B5E] hover:text-[#FF2E82] bouncy"
-          title="Customize chat wallpaper"
-          aria-label="Customize chat wallpaper"
+          class="p-2.5 rounded-full text-[#7D3B5E] hover:text-[#FF2E82] hover:bg-[#FFF0F7] transition-colors bouncy"
+          title="Chat Wallpaper"
+          aria-label="Chat Wallpaper"
         >
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-            <rect x="3" y="3" width="18" height="18" rx="3" ry="3"/>
-            <circle cx="8.5" cy="8.5" r="1.5"/>
-            <polyline points="21 15 16 10 5 21"/>
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
           </svg>
         </button>
 
-        <!-- Search Toggle -->
+        <!-- Search Toggle Button -->
         <button
           id="toggle-search-btn"
           type="button"
-          class="p-2.5 rounded-full bg-white/90 hover:bg-[#FFE8F3] border border-[#FFD0E7] text-[#7D3B5E] hover:text-[#FF2E82] bouncy"
+          class="p-2.5 rounded-full text-[#7D3B5E] hover:text-[#FF2E82] hover:bg-[#FFF0F7] transition-colors bouncy"
           title="Search messages"
           aria-label="Search messages"
         >
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
-            <circle cx="11" cy="11" r="8"/>
-            <path stroke-linecap="round" d="M21 21l-4.35-4.35"/>
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
           </svg>
         </button>
 
-        <!-- Settings / Profile Modal -->
+        <!-- Profile & Nicknames Settings Button -->
         <button
           id="open-settings-btn"
           type="button"
-          class="p-2.5 rounded-full bg-white/90 hover:bg-[#FFE8F3] border border-[#FFD0E7] text-[#7D3B5E] hover:text-[#FF2E82] bouncy"
-          title="Profile &amp; nicknames"
-          aria-label="Profile and nicknames"
+          class="p-2.5 rounded-full text-[#7D3B5E] hover:text-[#FF2E82] hover:bg-[#FFF0F7] transition-colors bouncy"
+          title="Nicknames & Profile"
+          aria-label="Nicknames & Profile"
         >
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-            <circle cx="12" cy="12" r="3"/>
-            <path stroke-linecap="round" stroke-linejoin="round" d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
           </svg>
         </button>
 
         <!-- Sign Out Button -->
         <button
-          id="signout-btn"
+          id="sign-out-btn"
           type="button"
-          class="p-2.5 sm:px-3 sm:py-2 rounded-full bg-white/90 hover:bg-[#FFF0F5] border border-[#FFD0E7] text-[#7D3B5E] hover:text-[#FF2E82] text-xs font-bold flex items-center gap-1.5 bouncy"
+          class="ml-1 px-3 py-2 rounded-full bg-[#FFF0F7] hover:bg-[#FFD6EB] border border-[#FFB3D9] text-xs font-bold text-[#C2105B] flex items-center gap-1.5 transition-colors bouncy"
           title="Sign Out"
-          aria-label="Sign Out"
         >
-          <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>
-            <polyline points="16 17 21 12 16 7"/>
-            <line x1="21" y1="12" x2="9" y2="12"/>
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" />
           </svg>
           <span class="hidden sm:inline">Sign Out</span>
         </button>
@@ -339,278 +285,217 @@
     </header>
 
     <!-- Collapsible Search Bar -->
-    <div id="search-drawer" class="hidden px-4 py-2.5 bg-[#FFF5FA]/95 border-b border-[#FFD0E7] flex items-center gap-2 shrink-0 backdrop-blur-md">
-      <div class="relative flex-1 flex items-center">
-        <svg class="w-4 h-4 text-[#FF4D94] absolute left-3 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
-          <circle cx="11" cy="11" r="8"/>
-          <path stroke-linecap="round" d="M21 21l-4.35-4.35"/>
-        </svg>
-        <input
-          id="search-input"
-          type="text"
-          placeholder="Search our private messages..."
-          class="w-full pl-9 pr-8 py-1.5 rounded-full bg-white border border-[#FFB3D9] focus:border-[#FF2E82] focus:outline-none text-xs sm:text-sm font-medium text-[#4A1533] placeholder-[#A66A8A]"
-        />
-        <button id="clear-search-btn" type="button" class="hidden absolute right-2 p-1 rounded-full text-[#A66A8A] hover:text-[#FF2E82]" aria-label="Clear search">
-          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
-          </svg>
+    <div id="search-drawer" class="hidden shrink-0 px-4 py-2.5 bg-[#FFF5FA] border-b border-[#FFE0EF] flex items-center gap-2 z-10">
+      <svg class="w-4 h-4 text-[#9B597B] shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+      </svg>
+      <input
+        id="search-input"
+        type="text"
+        placeholder="Search your messages..."
+        class="flex-1 bg-transparent text-sm font-semibold text-[#4A1533] placeholder-[#B67E9B] focus:outline-none"
+      />
+      <span id="search-count" class="text-[11px] font-bold text-[#C2105B] hidden"></span>
+      <button id="close-search-btn" type="button" class="p-1 rounded-full text-[#7D3B5E] hover:bg-[#FFE0EF]" aria-label="Close search">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+      </button>
+    </div>
+
+    <!-- Scrollable Chat Feed -->
+    <main id="chat-scroll-area" class="flex-1 overflow-y-auto px-3 sm:px-5 py-4 scroll-smooth relative select-text">
+      <div id="messages-list" class="flex flex-col pb-4 min-h-full justify-end">
+        <!-- Messages rendered dynamically by JS -->
+      </div>
+    </main>
+
+    <!-- Composer Footer -->
+    <footer class="shrink-0 bg-white/95 backdrop-blur-md border-t border-[#FFE0EF] p-3 z-20">
+      <!-- Reply Staging Banner -->
+      <div id="reply-banner" class="hidden mb-2.5 px-3.5 py-2 rounded-2xl bg-[#FFF0F7] border-l-4 border-[#FF2E82] flex items-center justify-between gap-2 animate-fade-slide-up">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <img id="reply-banner-thumb" src="" alt="" class="hidden w-9 h-9 rounded-lg object-cover border border-[#FFB3D9] shrink-0" />
+          <div class="min-w-0">
+            <p id="reply-banner-sender" class="text-[11px] font-extrabold text-[#C2105B] truncate"></p>
+            <p id="reply-banner-snippet" class="text-xs font-semibold text-[#7D3B5E] truncate"></p>
+          </div>
+        </div>
+        <button id="cancel-reply-btn" type="button" class="p-1.5 rounded-full text-[#9B597B] hover:text-[#FF2E82] hover:bg-white shrink-0" aria-label="Cancel reply">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
         </button>
       </div>
-      <span id="search-count-badge" class="hidden text-[11px] font-bold text-[#DB1969] shrink-0">0</span>
-      <button id="close-search-btn" type="button" class="text-xs font-bold text-[#7D3B5E] hover:text-[#FF2E82] px-2 py-1">Done</button>
-    </div>
 
-    <!-- Messages Scroll Viewport with Custom Wallpaper Layer -->
-    <div class="relative flex-1 min-h-0 flex flex-col overflow-hidden">
-      <div id="chat-wallpaper-layer" class="absolute inset-0 pointer-events-none z-0 transition-all duration-500 bg-cover bg-center"></div>
-      <div id="chat-wallpaper-overlay" class="absolute inset-0 pointer-events-none z-0 transition-all duration-500"></div>
-      <div id="messages-viewport" class="relative z-10 flex-1 overflow-y-auto px-3 sm:px-5 py-4 space-y-1 scroll-smooth">
-        <!-- Dynamic couple messages or empty state rendered here -->
+      <!-- Staged Image Preview -->
+      <div id="image-stage-banner" class="hidden mb-2.5 px-3 py-2 rounded-2xl bg-[#FFF0F7] border border-[#FFB3D9] flex items-center justify-between gap-3 animate-fade-slide-up">
+        <div class="flex items-center gap-3 min-w-0">
+          <img id="staged-image-preview" src="" alt="Preview" class="w-12 h-12 rounded-xl object-cover border-2 border-white shadow-sm shrink-0" />
+          <div class="min-w-0">
+            <p class="text-xs font-extrabold text-[#4A1533]">Photo ready to send 📸</p>
+            <p id="staged-image-meta" class="text-[11px] font-semibold text-[#9B597B]"></p>
+          </div>
+        </div>
+        <button id="cancel-image-btn" type="button" class="p-1.5 rounded-full text-[#9B597B] hover:text-[#FF2E82] hover:bg-white shrink-0" aria-label="Remove image">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
       </div>
-    </div>
 
-    <!-- Floating Jump to Latest Pill -->
-    <button id="scroll-bottom-btn" type="button" class="hidden absolute bottom-24 right-4 sm:right-6 z-20 px-4 py-2 rounded-full bg-white/95 backdrop-blur-md border border-[#FFB3D9] text-xs font-bold text-[#FF2E82] shadow-[0_8px_20px_rgba(255,77,148,0.22)] hover:bg-[#FFF5FA] bouncy flex items-center gap-1.5">
-      <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.6" viewBox="0 0 24 24">
-        <path stroke-linecap="round" stroke-linejoin="round" d="M19 14l-7 7m0 0l-7-7m7 7V3"/>
-      </svg>
-      <span>Latest</span>
-    </button>
+      <!-- Voice Recording Active Bar -->
+      <div id="voice-recording-bar" class="hidden flex items-center justify-between gap-3 px-3.5 py-2.5 rounded-full bg-[#FFF0F7] border-2 border-[#FF85C0] animate-fade-slide-up">
+        <button id="cancel-record-btn" type="button" class="p-2 rounded-full bg-white text-[#9B597B] hover:text-[#FF2E82] shadow-sm bouncy" title="Cancel recording" aria-label="Cancel recording">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
 
-    <!-- =================================================================== -->
-    <!-- COMPOSER DOCK (Reply Banner + Staged Photo + Text / Voice Recorder) -->
-    <!-- =================================================================== -->
-    <div class="px-3 sm:px-4 pb-3 sm:pb-4 pt-2 bg-gradient-to-t from-[#FFF5FA] via-[#FFF5FA]/85 to-transparent shrink-0 z-20">
-      <div class="rounded-3xl bg-white/90 backdrop-blur-xl border-2 border-[#FFD0E7] shadow-[0_12px_32px_rgba(255,133,192,0.2)] overflow-hidden transition-all focus-within:border-[#FF85C0] focus-within:shadow-[0_12px_36px_rgba(255,77,148,0.26)]">
-
-        <!-- 1. Quoted Reply Preview Banner -->
-        <div id="reply-preview-bar" class="hidden px-4 py-2.5 bg-gradient-to-r from-[#FFE8F3] to-[#FFF5FA] border-b border-[#FFD0E7] flex items-center justify-between gap-3 animate-fade-slide-up">
-          <div class="flex items-center gap-2.5 min-w-0 flex-1 pl-3 border-l-4 border-[#FF2E82] rounded-l-sm">
-            <img id="reply-preview-thumb" class="hidden w-10 h-10 rounded-xl object-cover border-2 border-white shadow-sm shrink-0" alt="Quoted thumbnail" />
-            <div class="min-w-0 flex-1">
-              <div class="flex items-center gap-1.5">
-                <span class="text-[11px] font-semibold text-[#7D3B5E]">Replying to</span>
-                <span id="reply-preview-author" class="text-xs font-bold text-[#FF2E82] truncate">My Love</span>
-              </div>
-              <p id="reply-preview-snippet" class="text-xs font-medium text-[#4A1533] truncate mt-0.5">Message snippet</p>
-            </div>
+        <div class="flex items-center gap-2.5 flex-1 min-w-0">
+          <span class="w-2.5 h-2.5 rounded-full bg-[#FF2E82] animate-pulse shrink-0"></span>
+          <span id="record-timer" class="text-xs font-extrabold text-[#C2105B] tabular-nums shrink-0">0:00</span>
+          <!-- Live Pink Equalizer Bars -->
+          <div id="record-visualizer" class="flex items-center gap-1 flex-1 h-7 overflow-hidden">
+            <!-- 16 bars created via JS -->
           </div>
-          <button id="cancel-reply-btn" type="button" class="p-1.5 rounded-full text-[#7D3B5E] hover:text-[#FF2E82] hover:bg-white transition-colors shrink-0 bouncy" aria-label="Cancel reply">
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
-            </svg>
-          </button>
         </div>
 
-        <!-- 2. Staged Image Preview Strip -->
-        <div id="image-preview-strip" class="hidden px-4 py-2.5 bg-[#FFF5FA] border-b border-[#FFD0E7] flex items-center justify-between gap-3 animate-fade-slide-up">
-          <div class="flex items-center gap-3 min-w-0">
-            <img id="staged-image-thumb" class="w-14 h-14 rounded-2xl object-cover border-2 border-[#FF85C0] shadow-md shrink-0" alt="Staged photo preview" />
-            <div class="min-w-0">
-              <p class="text-xs font-bold text-[#4A1533] truncate flex items-center gap-1">
-                <span>Photo ready to send</span>
-                <span>📸</span>
-              </p>
-              <p id="staged-image-meta" class="text-[11px] font-semibold text-[#7D3B5E] mt-0.5">Compressed • 0 KB</p>
-            </div>
-          </div>
-          <button id="cancel-image-btn" type="button" class="p-2 rounded-full text-[#7D3B5E] hover:text-white hover:bg-[#FF2E82] transition-colors shrink-0 bouncy" title="Remove photo" aria-label="Remove photo">
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
-            </svg>
-          </button>
-        </div>
+        <button id="send-record-btn" type="button" class="px-4 py-2 rounded-full glossy-pink text-white font-display font-semibold text-xs flex items-center gap-1.5 shrink-0 bouncy">
+          <span>Send</span>
+          <span>🎙️</span>
+        </button>
+      </div>
 
-        <!-- 3A. Normal Message Composer -->
-        <div id="normal-composer" class="p-2 sm:p-2.5 flex items-end gap-1.5 sm:gap-2">
-          <input id="image-file-input" type="file" accept="image/*" class="hidden" />
+      <!-- Standard Text/Media Composer Bar -->
+      <form id="composer-form" class="flex items-end gap-2">
+        <input id="image-file-input" type="file" accept="image/*" class="hidden" />
 
-          <!-- Paperclip / Attach Photo Button -->
-          <button id="attach-image-btn" type="button" class="p-2.5 rounded-full text-[#FF4D94] bg-[#FFF5FA] hover:bg-[#FFE8F3] border border-[#FFD0E7] shrink-0 bouncy" title="Attach photo (or paste / drag-and-drop)" aria-label="Attach photo">
-            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48"/>
-            </svg>
-          </button>
+        <!-- Attach Image Button -->
+        <button
+          id="attach-image-btn"
+          type="button"
+          class="p-3 rounded-full bg-[#FFF0F7] hover:bg-[#FFD6EB] text-[#C2105B] border border-[#FFD0E7] shrink-0 transition-colors bouncy"
+          title="Attach photo"
+          aria-label="Attach photo"
+        >
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15.172 7l-6.586 6.586a2 2 0 102.828 2.828l6.414-6.586a4 4 0 00-5.656-5.656l-6.415 6.585a6 6 0 108.486 8.486L20.5 13" />
+          </svg>
+        </button>
 
-          <!-- Auto-Expanding Message Textarea -->
+        <!-- Text Input -->
+        <div class="flex-1 bg-[#FFF5FA] border-2 border-[#FFD0E7] focus-within:border-[#FF5CA8] rounded-3xl px-4 py-2.5 transition-colors">
           <textarea
             id="message-input"
             rows="1"
-            placeholder="Write something sweet..."
-            class="flex-1 bg-transparent text-sm font-medium text-[#4A1533] placeholder-[#A66A8A] focus:outline-none resize-none py-2.5 px-2 max-h-32 leading-relaxed"
+            placeholder="Message My Love..."
+            class="w-full bg-transparent text-sm font-semibold text-[#4A1533] placeholder-[#B67E9B] focus:outline-none resize-none max-h-28 leading-snug"
           ></textarea>
-
-          <!-- Mic / Voice Note Button -->
-          <button id="start-record-btn" type="button" class="p-2.5 rounded-full text-[#FF4D94] bg-[#FFF5FA] hover:bg-[#FFE8F3] border border-[#FFD0E7] shrink-0 bouncy" title="Record voice note (up to 60s)" aria-label="Record voice note">
-            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/>
-              <path stroke-linecap="round" stroke-linejoin="round" d="M19 10v2a7 7 0 0 1-14 0v-2"/>
-              <line x1="12" y1="19" x2="12" y2="23"/>
-              <line x1="8" y1="23" x2="16" y2="23"/>
-            </svg>
-          </button>
-
-          <!-- Glossy Pink Send Heart Button -->
-          <button id="send-message-btn" type="button" class="px-4 py-2.5 rounded-full glossy-pink text-white font-display font-semibold text-sm flex items-center gap-1.5 shrink-0 bouncy" title="Send message" aria-label="Send message">
-            <span class="hidden sm:inline">Send</span>
-            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
-              <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
-            </svg>
-          </button>
         </div>
 
-        <!-- 3B. Live Voice Mail Recorder Bar (Pink Equalizer + 60s Cap) -->
-        <div id="recording-composer" class="hidden p-2.5 sm:p-3 flex items-center gap-2 sm:gap-3 bg-gradient-to-r from-[#FFE8F3] via-[#FFF5FA] to-[#FFE8F3]">
-          <button id="discard-record-btn" type="button" class="p-2.5 rounded-full bg-white border border-[#FFB3D9] text-[#7D3B5E] hover:text-white hover:bg-[#FF2E82] hover:border-[#FF2E82] shrink-0 bouncy shadow-sm" title="Cancel voice note" aria-label="Cancel voice note">
-            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-              <polyline points="3 6 5 6 21 6"/>
-              <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>
-            </svg>
-          </button>
-
-          <div class="flex items-center gap-1.5 shrink-0 px-2.5 py-1 rounded-full bg-white/95 border border-[#FFB3D9]">
-            <span class="w-2.5 h-2.5 rounded-full bg-[#FF2E82] animate-pulse shadow-[0_0_10px_rgba(255,46,130,0.85)]"></span>
-            <span id="recording-timer" class="text-xs sm:text-sm font-mono font-bold text-[#4A1533] tabular-nums">00:00</span>
-            <span class="text-[10px] font-mono font-semibold text-[#A66A8A] hidden sm:inline">/ 01:00</span>
-          </div>
-
-          <div id="live-waveform" class="flex-1 h-9 flex items-center justify-center gap-[3px] px-1 overflow-hidden">
-            <!-- Live equalizer bars injected in JS -->
-          </div>
-
-          <button id="send-record-btn" type="button" class="px-4 py-2.5 rounded-full glossy-pink text-white text-xs sm:text-sm font-display font-semibold flex items-center gap-1.5 shrink-0 bouncy">
-            <span>Send</span>
-            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
-              <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
-            </svg>
-          </button>
-        </div>
-
-      </div>
-    </div>
-  </main>
-
-  <!-- ===================================================================== -->
-  <!-- MODALS (Profile/Settings, Image Lightbox, Delete Confirmation)        -->
-  <!-- ===================================================================== -->
-
-  <!-- Profile & Couple Settings Modal -->
-  <div id="settings-modal" class="hidden fixed inset-0 z-50 bg-[#4A1533]/40 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="w-full max-w-md rounded-3xl bg-white/95 border-2 border-[#FFD0E7] shadow-[0_24px_60px_rgba(255,46,130,0.22)] overflow-hidden animate-fade-slide-up">
-      <div class="px-5 py-4 border-b border-[#FFE8F3] bg-gradient-to-r from-[#FFF5FA] to-[#FFE8F3] flex items-center justify-between">
-        <h3 class="font-display font-bold text-lg text-[#4A1533] flex items-center gap-1.5">
-          <span>Profile &amp; Nicknames</span>
-          <span>💕</span>
-        </h3>
-        <button data-close-modal="settings-modal" type="button" class="p-1.5 rounded-full text-[#7D3B5E] hover:text-[#FF2E82] hover:bg-white transition-colors" aria-label="Close settings">
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+        <!-- Record Voice Note Button -->
+        <button
+          id="start-record-btn"
+          type="button"
+          class="p-3 rounded-full bg-[#FFF0F7] hover:bg-[#FFD6EB] text-[#C2105B] border border-[#FFD0E7] shrink-0 transition-colors bouncy"
+          title="Record voice note"
+          aria-label="Record voice note"
+        >
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M19 11a7 7 0 01-7 7m0 0a7 7 0 01-7-7m7 7v4m0 0H8m4 0h4m-4-8a3 3 0 01-3-3V5a3 3 0 116 0v6a3 3 0 01-3 3z" />
+          </svg>
         </button>
-      </div>
 
-      <form id="settings-form" class="p-5 space-y-4">
-        <!-- Signed In Account Info -->
-        <div class="p-3 rounded-2xl bg-[#FFF5FA] border border-[#FFD0E7] flex items-center gap-3">
-          <div id="settings-user-avatar" class="w-11 h-11 rounded-full glossy-pink text-white text-xl flex items-center justify-center shrink-0 border-2 border-white shadow-sm">🦊</div>
-          <div class="min-w-0 flex-1">
-            <p class="text-[11px] font-bold text-[#A66A8A] uppercase tracking-wider">Signed in as</p>
-            <p id="settings-user-email" class="text-sm font-bold text-[#4A1533] truncate mt-0.5">you@example.com</p>
-            <p id="settings-mode-note" class="text-[11px] font-semibold text-[#DB1969] mt-0.5">🟢 Live Cloud Firestore</p>
-          </div>
-        </div>
-
-        <!-- Display Name & Partner Nickname -->
-        <div class="space-y-3">
-          <div>
-            <label for="settings-my-name" class="block text-xs font-bold text-[#7D3B5E] mb-1 pl-1">Your Display Name</label>
-            <input id="settings-my-name" type="text" required maxlength="24" placeholder="Me" class="w-full px-4 py-2.5 rounded-full bg-[#FFF5FA] border border-[#FFB3D9] focus:border-[#FF2E82] focus:outline-none text-sm font-bold text-[#4A1533]" />
-          </div>
-          <div>
-            <label for="settings-partner-name" class="block text-xs font-bold text-[#7D3B5E] mb-1 pl-1">Partner's Nickname</label>
-            <input id="settings-partner-name" type="text" required maxlength="24" placeholder="My Love" class="w-full px-4 py-2.5 rounded-full bg-[#FFF5FA] border border-[#FFB3D9] focus:border-[#FF2E82] focus:outline-none text-sm font-bold text-[#4A1533]" />
-          </div>
-        </div>
-
-        <!-- Footer Buttons -->
-        <div class="flex items-center justify-end gap-2 pt-2 border-t border-[#FFE8F3]">
-          <button type="button" data-close-modal="settings-modal" class="px-4 py-2 rounded-full text-xs font-bold text-[#7D3B5E] hover:bg-[#FFE8F3]">Cancel</button>
-          <button type="submit" class="px-5 py-2.5 rounded-full glossy-pink text-xs font-display font-semibold text-white bouncy">Save 💖</button>
-        </div>
+        <!-- Send Button -->
+        <button
+          id="send-message-btn"
+          type="submit"
+          class="px-4 sm:px-5 py-3 rounded-full glossy-pink text-white font-display font-semibold text-sm flex items-center gap-1.5 shrink-0 bouncy"
+        >
+          <span>Send</span>
+          <span>♥</span>
+        </button>
       </form>
-    </div>
+    </footer>
   </div>
 
-  <!-- Custom Chat Wallpaper Modal -->
+  <!-- ===================================================================== -->
+  <!-- MODALS                                                                -->
+  <!-- ===================================================================== -->
+
+  <!-- Wallpaper Picker Modal -->
   <div id="wallpaper-modal" class="hidden fixed inset-0 z-50 bg-[#4A1533]/40 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="w-full max-w-md rounded-3xl bg-white/95 border-2 border-[#FFD0E7] shadow-[0_24px_60px_rgba(255,46,130,0.22)] overflow-hidden animate-fade-slide-up">
+    <div class="w-full max-w-sm rounded-3xl bg-white/95 border-2 border-[#FFD0E7] shadow-[0_24px_60px_rgba(255,46,130,0.25)] overflow-hidden animate-fade-slide-up">
       <div class="px-5 py-4 border-b border-[#FFE8F3] bg-gradient-to-r from-[#FFF5FA] to-[#FFE8F3] flex items-center justify-between">
-        <h3 class="font-display font-bold text-lg text-[#4A1533] flex items-center gap-1.5">
-          <span>Chat Wallpaper</span>
-          <span>🎨</span>
-        </h3>
-        <button data-close-modal="wallpaper-modal" type="button" class="p-1.5 rounded-full text-[#7D3B5E] hover:text-[#FF2E82] hover:bg-white transition-colors" aria-label="Close wallpaper picker">
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+        <div>
+          <h3 class="font-display font-bold text-lg text-[#4A1533]">Chat Wallpaper 🎨</h3>
+          <p class="text-[11px] font-bold text-[#9B597B]">Syncs live for both of you</p>
+        </div>
+        <button data-close-modal="wallpaper-modal" type="button" class="p-1.5 rounded-full text-[#7D3B5E] hover:text-[#FF2E82] hover:bg-white">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
         </button>
       </div>
 
       <div class="p-5 space-y-4">
-        <p class="text-xs font-semibold text-[#7D3B5E]">Pick a dreamy preset or upload your own photo — it syncs live for both of you 💕</p>
-
-        <!-- Preset Swatches Grid -->
         <div id="wallpaper-presets-grid" class="grid grid-cols-3 gap-2.5">
-          <!-- Preset buttons injected by JS -->
+          <!-- Presets injected by JS -->
         </div>
 
-        <!-- Custom Photo Upload -->
-        <div class="pt-2 border-t border-[#FFE8F3] space-y-2">
+        <div class="pt-2 border-t border-[#FFE8F3]">
           <input id="wallpaper-file-input" type="file" accept="image/*" class="hidden" />
           <button
             id="upload-wallpaper-btn"
             type="button"
-            class="w-full py-2.5 px-4 rounded-full glossy-pink text-white font-display font-semibold text-xs sm:text-sm flex items-center justify-center gap-2 bouncy"
+            class="w-full py-3 rounded-2xl bg-[#FFF0F7] hover:bg-[#FFD6EB] border-2 border-dashed border-[#FF85C0] text-xs font-extrabold text-[#C2105B] flex items-center justify-center gap-2 transition-colors bouncy"
           >
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
-              <polyline points="17 8 12 3 7 8"/>
-              <line x1="12" y1="3" x2="12" y2="15"/>
-            </svg>
-            <span>Upload Custom Photo</span>
+            <span>📸</span>
+            <span>Upload Custom Photo Wallpaper</span>
           </button>
-          <p class="text-[11px] text-center font-medium text-[#A66A8A]">Auto-compressed for fast, free syncing across both phones</p>
         </div>
       </div>
     </div>
   </div>
 
-  <!-- Full-Screen Image Lightbox Modal -->
-  <div id="lightbox-modal" class="hidden fixed inset-0 z-[70] bg-[#3B0F28]/90 backdrop-blur-md flex flex-col p-4 sm:p-6">
-    <div class="flex items-center justify-between gap-4 pb-3 shrink-0">
-      <div class="min-w-0">
-        <p id="lightbox-sender" class="font-display text-base font-bold text-white truncate">Sender</p>
-        <p id="lightbox-time" class="text-xs font-medium text-[#FFB3D9]">Timestamp</p>
-      </div>
-      <div class="flex items-center gap-2 shrink-0">
-        <a id="lightbox-download" download="scafu-photo.jpg" class="px-4 py-2 rounded-full glossy-pink text-xs font-display font-semibold text-white flex items-center gap-1.5 cursor-pointer bouncy">
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
-            <polyline points="7 10 12 15 17 10"/>
-            <line x1="12" y1="15" x2="12" y2="3"/>
-          </svg>
-          <span>Download</span>
-        </a>
-        <button id="close-lightbox-btn" type="button" class="p-2.5 rounded-full bg-white/15 hover:bg-white/25 border border-white/25 text-white transition-colors bouncy" aria-label="Close lightbox">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
-          </svg>
+  <!-- Profile & Nicknames Modal -->
+  <div id="settings-modal" class="hidden fixed inset-0 z-50 bg-[#4A1533]/40 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="w-full max-w-sm rounded-3xl bg-white/95 border-2 border-[#FFD0E7] shadow-[0_24px_60px_rgba(255,46,130,0.25)] overflow-hidden animate-fade-slide-up">
+      <div class="px-5 py-4 border-b border-[#FFE8F3] bg-gradient-to-r from-[#FFF5FA] to-[#FFE8F3] flex items-center justify-between">
+        <h3 class="font-display font-bold text-lg text-[#4A1533]">Profile & Nicknames 💕</h3>
+        <button data-close-modal="settings-modal" type="button" class="p-1.5 rounded-full text-[#7D3B5E] hover:text-[#FF2E82] hover:bg-white">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
         </button>
       </div>
-    </div>
 
-    <div id="lightbox-stage" class="flex-1 min-h-0 flex items-center justify-center overflow-hidden">
-      <img id="lightbox-img" class="max-w-full max-h-full rounded-3xl object-contain shadow-[0_24px_60px_rgba(0,0,0,0.45)] border-2 border-[#FFB3D9]/40" alt="Full size photo" />
-    </div>
+      <form id="settings-form" class="p-5 space-y-4">
+        <div class="flex items-center gap-3 p-3 rounded-2xl bg-[#FFF5FA] border border-[#FFE0EF]">
+          <div id="settings-my-avatar" class="w-11 h-11 rounded-full glossy-pink flex items-center justify-center text-xl text-white shrink-0">🦊</div>
+          <div class="min-w-0">
+            <p class="text-xs font-bold text-[#9B597B]">Signed in as</p>
+            <p id="settings-my-email" class="text-sm font-extrabold text-[#4A1533] truncate"></p>
+          </div>
+        </div>
 
-    <p id="lightbox-caption" class="hidden pt-3 text-center text-sm font-medium text-[#FFE8F3] max-w-2xl mx-auto shrink-0"></p>
+        <div>
+          <label for="my-nickname-input" class="block text-xs font-bold text-[#7D3B5E] mb-1 ml-1">Your Display Name</label>
+          <input
+            id="my-nickname-input"
+            type="text"
+            maxlength="32"
+            placeholder="e.g., Lichu"
+            class="w-full px-4 py-2.5 rounded-2xl bg-[#FFF5FA] border-2 border-[#FFD0E7] focus:border-[#FF2E82] focus:outline-none text-sm font-bold text-[#4A1533]"
+          />
+        </div>
+
+        <div>
+          <label for="partner-nickname-input" class="block text-xs font-bold text-[#7D3B5E] mb-1 ml-1">Partner's Display Name</label>
+          <input
+            id="partner-nickname-input"
+            type="text"
+            maxlength="32"
+            placeholder="e.g., Ammu"
+            class="w-full px-4 py-2.5 rounded-2xl bg-[#FFF5FA] border-2 border-[#FFD0E7] focus:border-[#FF2E82] focus:outline-none text-sm font-bold text-[#4A1533]"
+          />
+        </div>
+
+        <div class="flex justify-end gap-2 pt-1">
+          <button data-close-modal="settings-modal" type="button" class="px-4 py-2.5 rounded-full text-xs font-bold text-[#7D3B5E] hover:bg-[#FFE8F3]">Cancel</button>
+          <button type="submit" class="px-5 py-2.5 rounded-full glossy-pink text-white font-display font-semibold text-xs bouncy">Save Changes 💖</button>
+        </div>
+      </form>
+    </div>
   </div>
 
   <!-- Delete Message Confirmation Modal -->
@@ -627,17 +512,74 @@
     </div>
   </div>
 
+  <!-- Custom Emoji Reaction Picker Modal -->
+  <div id="custom-emoji-modal" class="hidden fixed inset-0 z-[65] bg-[#4A1533]/40 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="w-full max-w-sm rounded-3xl bg-white/95 border-2 border-[#FFD0E7] shadow-[0_24px_60px_rgba(255,46,130,0.25)] overflow-hidden animate-fade-slide-up">
+      <div class="px-5 py-3.5 border-b border-[#FFE8F3] bg-gradient-to-r from-[#FFF5FA] to-[#FFE8F3] flex items-center justify-between">
+        <h3 class="font-display font-bold text-base text-[#4A1533] flex items-center gap-1.5">
+          <span>React with Any Emoji</span>
+          <span>✨</span>
+        </h3>
+        <button data-close-modal="custom-emoji-modal" type="button" class="p-1.5 rounded-full text-[#7D3B5E] hover:text-[#FF2E82] hover:bg-white transition-colors" aria-label="Close emoji picker">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <div class="p-4 space-y-3.5">
+        <form id="custom-emoji-form" class="flex items-center gap-2">
+          <input
+            id="custom-emoji-input"
+            type="text"
+            autocomplete="off"
+            placeholder="Type or paste any emoji..."
+            class="flex-1 px-4 py-2.5 rounded-full bg-[#FFF5FA] border-2 border-[#FFB3D9] focus:border-[#FF2E82] focus:outline-none text-sm font-bold text-[#4A1533] placeholder-[#A66A8A]"
+          />
+          <button
+            type="submit"
+            class="px-4 py-2.5 rounded-full glossy-pink text-white font-display font-semibold text-xs shrink-0 bouncy"
+          >React 💖</button>
+        </form>
+
+        <div id="custom-emoji-grid" class="grid grid-cols-8 gap-1 max-h-48 overflow-y-auto p-1.5 rounded-2xl bg-[#FFF5FA] border border-[#FFE0EF]">
+          <!-- Extra emojis injected by JS -->
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Full-Screen Image Lightbox Modal -->
+  <div id="lightbox-modal" class="hidden fixed inset-0 z-[70] bg-[#240617]/90 backdrop-blur-md flex flex-col items-center justify-center p-4">
+    <div class="absolute top-4 right-4 flex items-center gap-2">
+      <a
+        id="lightbox-download-btn"
+        href="#"
+        download="scafu-photo.jpg"
+        class="px-4 py-2 rounded-full bg-white/15 hover:bg-white/25 text-white text-xs font-bold flex items-center gap-1.5 backdrop-blur-md transition-colors"
+      >
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+        <span>Save</span>
+      </a>
+      <button id="close-lightbox-btn" type="button" class="p-2.5 rounded-full bg-white/15 hover:bg-white/25 text-white backdrop-blur-md transition-colors" aria-label="Close image">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+      </button>
+    </div>
+    <img id="lightbox-img" src="" alt="Full size photo" class="max-w-full max-h-[85vh] rounded-2xl shadow-2xl object-contain" />
+  </div>
+
+  <!-- Toast Notification Container -->
+  <div id="toast-container" class="fixed top-4 left-1/2 -translate-x-1/2 z-[80] flex flex-col gap-2 pointer-events-none"></div>
+
   <!-- ===================================================================== -->
-  <!-- APPLICATION SCRIPT (Firebase v11 Modular SDK + MediaRecorder)         -->
+  <!-- APPLICATION LOGIC (Firebase Modular SDK v10)                          -->
   <!-- ===================================================================== -->
   <script type="module">
-    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js';
     import {
       getAuth,
       signInWithEmailAndPassword,
       onAuthStateChanged,
       signOut
-    } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js';
     import {
       getFirestore,
       collection,
@@ -647,12 +589,13 @@
       updateDoc,
       deleteDoc,
       onSnapshot,
-      writeBatch,
-      serverTimestamp
-    } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+      query,
+      orderBy,
+      writeBatch
+    } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js';
 
     // =========================================================================
-    // ★ LIVE FIREBASE CONFIG FOR SCAFU (READY FOR RENDER STATIC SITES) ★
+    // 1. FIREBASE CONFIGURATION (Live Scafu Project)
     // =========================================================================
     const MY_FIREBASE_CONFIG = {
       apiKey: "AIzaSyBVG7q5eirdM9_pJpTdTFx6v_7Tn47iJaM",
@@ -663,277 +606,176 @@
       appId: "1:6712383959:web:19cb95267d5740986b9392"
     };
 
+    const app = initializeApp(MY_FIREBASE_CONFIG);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
+
     // =========================================================================
-    // 1. CONSTANTS
+    // 2. CONSTANTS & PRESETS
     // =========================================================================
     const QUICK_REACTIONS = ['❤️', '🥰', '💋', '🎀', '✨', '🥺'];
+    const EXTRA_EMOJIS = [
+      '❤️', '🩷', '💖', '💘', '💝', '💕', '💞', '💓',
+      '🥰', '😍', '😘', '😚', '🥹', '🥺', '😊', '🤭',
+      '😂', '🤣', '😭', '😤', '😡', '😱', '🤯', '🫠',
+      '🤗', '🫶', '🤝', '👍', '👏', '🙌', '🙏', '🤞',
+      '💋', '🌹', '🌸', '🌷', '🦋', '✨', '🔥', '💫',
+      '🦊', '🐼', '🧸', '🎀', '🍓', '🍫', '☕', '🎉'
+    ];
+
     const PROFILE_AVATARS = {
       'lichu@scafu.app': '🦊',
       'ammu@scafu.app': '🐼'
     };
+
+    const PARTNER_MAP = {
+      'lichu@scafu.app': 'ammu@scafu.app',
+      'ammu@scafu.app': 'lichu@scafu.app'
+    };
+
+    const DEFAULT_NAMES = {
+      'lichu@scafu.app': 'Lichu',
+      'ammu@scafu.app': 'Ammu'
+    };
+
     const WALLPAPER_PRESETS = [
-      {
-        id: 'default',
-        label: 'Bubblegum',
-        bg: 'transparent',
-        swatch: 'linear-gradient(135deg, #FFF5FA 0%, #FFEAF4 50%, #F6EAFF 100%)',
-        overlay: 'transparent'
-      },
-      {
-        id: 'hearts',
-        label: 'Sweethearts',
-        bg: `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23FFF0F7'/%3E%3Cpath d='M16 24c-2.5-2.5-6.5-2.5-9 0s-2.5 6.5 0 9l9 9 9-9c2.5-2.5 2.5-6.5 0-9s-6.5-2.5-9 0z' fill='%23FFB3D9' fill-opacity='0.35' transform='scale(0.55) translate(8 8)'/%3E%3Cpath d='M48 50c-2.5-2.5-6.5-2.5-9 0s-2.5 6.5 0 9l9 9 9-9c2.5-2.5 2.5-6.5 0-9s-6.5-2.5-9 0z' fill='%23FF85C0' fill-opacity='0.28' transform='scale(0.5) translate(46 42)'/%3E%3C/svg%3E")`,
-        swatch: 'radial-gradient(circle at 30% 30%, #FFD0E7 0%, #FFF0F7 65%)',
-        overlay: 'rgba(255, 245, 250, 0.15)',
-        isPattern: true
-      },
-      {
-        id: 'sunset',
-        label: 'Peach Glow',
-        bg: 'linear-gradient(155deg, #FFF1E6 0%, #FFD6E8 52%, #E8D5FF 100%)',
-        swatch: 'linear-gradient(155deg, #FFF1E6 0%, #FFD6E8 52%, #E8D5FF 100%)',
-        overlay: 'transparent'
-      },
-      {
-        id: 'sakura',
-        label: 'Sakura Silk',
-        bg: 'linear-gradient(160deg, #FFE4F0 0%, #FFF8FB 48%, #FFE0F2 100%)',
-        swatch: 'linear-gradient(160deg, #FFE4F0 0%, #FFF8FB 48%, #FFE0F2 100%)',
-        overlay: 'transparent'
-      },
-      {
-        id: 'lavender',
-        label: 'Dreamy Lilac',
-        bg: 'linear-gradient(145deg, #F3E8FF 0%, #FCE7F3 55%, #E0E7FF 100%)',
-        swatch: 'linear-gradient(145deg, #F3E8FF 0%, #FCE7F3 55%, #E0E7FF 100%)',
-        overlay: 'transparent'
-      },
-      {
-        id: 'midnight',
-        label: 'Starry Plum',
-        bg: 'radial-gradient(circle at 20% 20%, #581C4F 0%, #2E1036 55%, #1A0B24 100%)',
-        swatch: 'radial-gradient(circle at 20% 20%, #581C4F 0%, #2E1036 55%, #1A0B24 100%)',
-        overlay: 'rgba(26, 11, 36, 0.12)'
-      }
+      { id: 'bubblegum', name: 'Bubblegum', css: 'linear-gradient(160deg, #FFF5FA 0%, #FFE6F3 55%, #F8E8FF 100%)' },
+      { id: 'sweethearts', name: 'Sweethearts', css: 'radial-gradient(circle at 20% 20%, #FFD6EC 0%, transparent 45%), radial-gradient(circle at 80% 80%, #F3D1FF 0%, transparent 45%), #FFF2F8' },
+      { id: 'peach-glow', name: 'Peach Glow', css: 'linear-gradient(145deg, #FFF2EA 0%, #FFE0EC 55%, #FFD6E8 100%)' },
+      { id: 'sakura-silk', name: 'Sakura Silk', css: 'linear-gradient(180deg, #FFF8FB 0%, #FFDCEB 100%)' },
+      { id: 'dreamy-lilac', name: 'Dreamy Lilac', css: 'linear-gradient(145deg, #F5ECFF 0%, #FFE4F4 100%)' },
+      { id: 'starry-plum', name: 'Starry Plum', css: 'linear-gradient(160deg, #3B1230 0%, #5B1A49 55%, #2D0D25 100%)' }
     ];
-    const WAVEFORM_BARS = 32;
-    const MAX_VOICE_SECONDS = 60;
-    const MAX_IMAGE_DIM = 900;            // Max 900px edge
-    const MAX_IMAGE_DATAURL_CHARS = 350000; // <350KB base64 data URL
-    const MAX_VOICE_DATAURL_CHARS = 395000; // <400KB base64 data URL
-    const MAX_WALLPAPER_DIM = 1080;
-    const MAX_WALLPAPER_CHARS = 290000;   // <290KB so settings doc stays well under 1MB
 
     // =========================================================================
-    // 2. APPLICATION STATE
+    // 3. APPLICATION STATE
     // =========================================================================
     const state = {
-      currentUser: null,   // { uid, email }
-      // Nicknames map keyed by uid (in Firestore couple/settings) plus fallback label & wallpaper
+      user: null,          // Firebase User object
+      messages: [],        // Array of message docs
       settings: {
-        displayNames: {},
-        partnerFallback: 'My Love',
-        wallpaper: { type: 'preset', value: 'default' }
+        nicknames: {},     // { 'lichu@scafu.app': 'Lichu', 'ammu@scafu.app': 'Ammu' }
+        wallpaper: { type: 'preset', value: 'bubblegum' }
       },
-
-      messages: [],
       searchQuery: '',
-      isMarkingSeen: false,
 
       // Composer Staging
       replyingTo: null,    // { id, senderUid, senderName, snippet, mediaType, duration, imageThumb }
       stagedImage: null,   // { dataUrl, thumbUrl, width, height, sizeKB }
       pendingDeleteId: null,
+      pendingReactMsgId: null,
 
       // Voice Playback Manager (Single active audio at a time)
-      playingMsgId: null,
-      audioEl: null,
-      playbackSpeed: 1,
-      playbackProgress: {},
+      activeAudio: null,
+      activeAudioId: null,
+      audioSpeed: 1,
 
-      // Voice Recorder Manager
-      isRecording: false,
+      // Voice Recording
       mediaRecorder: null,
-      mediaStream: null,
+      audioStream: null,
+      audioChunks: [],
+      recordInterval: null,
+      recordSeconds: 0,
+      visualizerAnimId: null,
       audioContext: null,
-      analyser: null,
-      recordedChunks: [],
-      recordingStartTime: 0,
-      recordingTimerInterval: null,
-      visualizerRaf: null,
-      sampledAmplitudes: [],
-      recordingMimeType: 'audio/webm'
+      isRecordingCancelled: false,
+
+      // Firestore Unsubscribe Handles
+      unsubMessages: null,
+      unsubSettings: null
     };
 
-    let auth = null;
-    let db = null;
-    let unsubMessages = null;
-    let unsubSettings = null;
-
     // =========================================================================
-    // 3. DOM REFERENCES
+    // 4. DOM REFERENCES
     // =========================================================================
     const dom = {
       floatingHeartsLayer: document.getElementById('floating-hearts-layer'),
-      toastContainer: document.getElementById('toast-container'),
-      authLoading: document.getElementById('auth-loading'),
+      authScreen: document.getElementById('auth-screen'),
+      loginForm: document.getElementById('login-form'),
+      loginEmail: document.getElementById('login-email'),
+      loginPassword: document.getElementById('login-password'),
+      togglePasswordBtn: document.getElementById('toggle-password-btn'),
+      eyeIconOpen: document.getElementById('eye-icon-open'),
+      eyeIconClosed: document.getElementById('eye-icon-closed'),
+      loginError: document.getElementById('login-error'),
+      loginSubmitBtn: document.getElementById('login-submit-btn'),
 
-      // Sign In Screen
-      signinScreen: document.getElementById('signin-screen'),
-      signinError: document.getElementById('signin-error'),
-      signinErrorText: document.getElementById('signin-error-text'),
-      signinForm: document.getElementById('signin-form'),
-      signinEmail: document.getElementById('signin-email'),
-      signinPassword: document.getElementById('signin-password'),
-      togglePwBtn: document.getElementById('toggle-pw-btn'),
-      pwEyeOpen: document.getElementById('pw-eye-open'),
-      pwEyeClosed: document.getElementById('pw-eye-closed'),
-      signinSubmitBtn: document.getElementById('signin-submit-btn'),
-      signinSubmitLabel: document.getElementById('signin-submit-label'),
-
-      // Main Chat Shell
-      chatShell: document.getElementById('chat-shell'),
-      dropzoneOverlay: document.getElementById('dropzone-overlay'),
-      headerPartnerEmoji: document.getElementById('header-partner-emoji'),
+      appShell: document.getElementById('app-shell'),
+      dropOverlay: document.getElementById('drop-overlay'),
+      headerPartnerAvatar: document.getElementById('header-partner-avatar'),
       headerPartnerName: document.getElementById('header-partner-name'),
-      statusDot: document.getElementById('status-dot'),
       headerStatusText: document.getElementById('header-status-text'),
 
       openWallpaperBtn: document.getElementById('open-wallpaper-btn'),
       toggleSearchBtn: document.getElementById('toggle-search-btn'),
       openSettingsBtn: document.getElementById('open-settings-btn'),
-      signoutBtn: document.getElementById('signout-btn'),
+      signOutBtn: document.getElementById('sign-out-btn'),
 
       searchDrawer: document.getElementById('search-drawer'),
       searchInput: document.getElementById('search-input'),
-      clearSearchBtn: document.getElementById('clear-search-btn'),
-      searchCountBadge: document.getElementById('search-count-badge'),
+      searchCount: document.getElementById('search-count'),
       closeSearchBtn: document.getElementById('close-search-btn'),
 
-      chatWallpaperLayer: document.getElementById('chat-wallpaper-layer'),
-      chatWallpaperOverlay: document.getElementById('chat-wallpaper-overlay'),
-      messagesViewport: document.getElementById('messages-viewport'),
-      scrollBottomBtn: document.getElementById('scroll-bottom-btn'),
+      chatScrollArea: document.getElementById('chat-scroll-area'),
+      messagesList: document.getElementById('messages-list'),
 
-      // Composer
-      replyPreviewBar: document.getElementById('reply-preview-bar'),
-      replyPreviewThumb: document.getElementById('reply-preview-thumb'),
-      replyPreviewAuthor: document.getElementById('reply-preview-author'),
-      replyPreviewSnippet: document.getElementById('reply-preview-snippet'),
+      replyBanner: document.getElementById('reply-banner'),
+      replyBannerThumb: document.getElementById('reply-banner-thumb'),
+      replyBannerSender: document.getElementById('reply-banner-sender'),
+      replyBannerSnippet: document.getElementById('reply-banner-snippet'),
       cancelReplyBtn: document.getElementById('cancel-reply-btn'),
 
-      imagePreviewStrip: document.getElementById('image-preview-strip'),
-      stagedImageThumb: document.getElementById('staged-image-thumb'),
+      imageStageBanner: document.getElementById('image-stage-banner'),
+      stagedImagePreview: document.getElementById('staged-image-preview'),
       stagedImageMeta: document.getElementById('staged-image-meta'),
       cancelImageBtn: document.getElementById('cancel-image-btn'),
 
-      normalComposer: document.getElementById('normal-composer'),
-      recordingComposer: document.getElementById('recording-composer'),
+      voiceRecordingBar: document.getElementById('voice-recording-bar'),
+      cancelRecordBtn: document.getElementById('cancel-record-btn'),
+      recordTimer: document.getElementById('record-timer'),
+      recordVisualizer: document.getElementById('record-visualizer'),
+      sendRecordBtn: document.getElementById('send-record-btn'),
+
+      composerForm: document.getElementById('composer-form'),
       imageFileInput: document.getElementById('image-file-input'),
       attachImageBtn: document.getElementById('attach-image-btn'),
       messageInput: document.getElementById('message-input'),
       startRecordBtn: document.getElementById('start-record-btn'),
       sendMessageBtn: document.getElementById('send-message-btn'),
 
-      discardRecordBtn: document.getElementById('discard-record-btn'),
-      recordingTimer: document.getElementById('recording-timer'),
-      liveWaveform: document.getElementById('live-waveform'),
-      sendRecordBtn: document.getElementById('send-record-btn'),
-
-      // Settings Modal
-      settingsModal: document.getElementById('settings-modal'),
-      settingsForm: document.getElementById('settings-form'),
-      settingsUserAvatar: document.getElementById('settings-user-avatar'),
-      settingsUserEmail: document.getElementById('settings-user-email'),
-      settingsModeNote: document.getElementById('settings-mode-note'),
-      settingsMyName: document.getElementById('settings-my-name'),
-      settingsPartnerName: document.getElementById('settings-partner-name'),
-
-      // Wallpaper Modal
       wallpaperModal: document.getElementById('wallpaper-modal'),
       wallpaperPresetsGrid: document.getElementById('wallpaper-presets-grid'),
       wallpaperFileInput: document.getElementById('wallpaper-file-input'),
       uploadWallpaperBtn: document.getElementById('upload-wallpaper-btn'),
 
-      // Lightbox & Delete Modal
-      lightboxModal: document.getElementById('lightbox-modal'),
-      lightboxImg: document.getElementById('lightbox-img'),
-      lightboxSender: document.getElementById('lightbox-sender'),
-      lightboxTime: document.getElementById('lightbox-time'),
-      lightboxCaption: document.getElementById('lightbox-caption'),
-      lightboxDownload: document.getElementById('lightbox-download'),
-      closeLightboxBtn: document.getElementById('close-lightbox-btn'),
+      settingsModal: document.getElementById('settings-modal'),
+      settingsForm: document.getElementById('settings-form'),
+      settingsMyAvatar: document.getElementById('settings-my-avatar'),
+      settingsMyEmail: document.getElementById('settings-my-email'),
+      myNicknameInput: document.getElementById('my-nickname-input'),
+      partnerNicknameInput: document.getElementById('partner-nickname-input'),
 
       deleteModal: document.getElementById('delete-modal'),
-      confirmDeleteBtn: document.getElementById('confirm-delete-btn')
+      confirmDeleteBtn: document.getElementById('confirm-delete-btn'),
+
+      customEmojiModal: document.getElementById('custom-emoji-modal'),
+      customEmojiForm: document.getElementById('custom-emoji-form'),
+      customEmojiInput: document.getElementById('custom-emoji-input'),
+      customEmojiGrid: document.getElementById('custom-emoji-grid'),
+
+      lightboxModal: document.getElementById('lightbox-modal'),
+      lightboxImg: document.getElementById('lightbox-img'),
+      lightboxDownloadBtn: document.getElementById('lightbox-download-btn'),
+      closeLightboxBtn: document.getElementById('close-lightbox-btn'),
+
+      toastContainer: document.getElementById('toast-container')
     };
 
     // =========================================================================
-    // 4. AMBIENT FLOATING HEARTS & HEART-BURST MICRO-ANIMATIONS
-    // =========================================================================
-    function initFloatingHearts() {
-      const colors = ['#FFB3D9', '#FF85C0', '#FF4D94', '#F3B8FF', '#FF99CC'];
-      const frag = document.createDocumentFragment();
-      for (let i = 0; i < 16; i++) {
-        const el = document.createElement('div');
-        const size = 14 + Math.round(Math.random() * 24);
-        const left = Math.round(Math.random() * 98);
-        const duration = 14 + Math.round(Math.random() * 14);
-        const delay = -(Math.random() * duration);
-        el.className = 'bg-heart';
-        el.style.left = `${left}%`;
-        el.style.animationDuration = `${duration}s`;
-        el.style.animationDelay = `${delay.toFixed(1)}s`;
-        el.innerHTML = `
-          <svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="${colors[i % colors.length]}" style="opacity:0.45; filter: blur(${size > 28 ? '0.6px' : '0px'})">
-            <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
-          </svg>
-        `;
-        frag.appendChild(el);
-      }
-      dom.floatingHeartsLayer.appendChild(frag);
-    }
-
-    function spawnHeartBurst(originEl, emojiOverride = null) {
-      let x = window.innerWidth / 2;
-      let y = window.innerHeight - 80;
-      if (originEl && typeof originEl.getBoundingClientRect === 'function') {
-        const rect = originEl.getBoundingClientRect();
-        x = rect.left + rect.width / 2;
-        y = rect.top + rect.height / 2;
-      }
-      const symbols = emojiOverride ? [emojiOverride, '💖', '✨', '💕'] : ['💖', '💕', '💗', '✨', '🎀'];
-      for (let i = 0; i < 7; i++) {
-        const p = document.createElement('span');
-        p.className = 'heart-burst-particle';
-        p.textContent = symbols[i % symbols.length];
-        p.style.left = `${x}px`;
-        p.style.top = `${y}px`;
-        p.style.fontSize = `${13 + Math.round(Math.random() * 10)}px`;
-        p.style.opacity = '1';
-        p.style.transform = 'translate(-50%, -50%) scale(0.5)';
-        document.body.appendChild(p);
-
-        const angle = (-Math.PI / 2) + (Math.random() - 0.5) * 1.5;
-        const dist = 48 + Math.random() * 56;
-        const dx = Math.cos(angle) * dist;
-        const dy = Math.sin(angle) * dist - 18;
-        const rot = Math.round((Math.random() - 0.5) * 45);
-
-        requestAnimationFrame(() => {
-          p.style.transform = `translate(calc(-50% + ${dx.toFixed(1)}px), calc(-50% + ${dy.toFixed(1)}px)) rotate(${rot}deg) scale(1.15)`;
-          p.style.opacity = '0';
-        });
-        setTimeout(() => p.remove(), 900);
-      }
-    }
-
-    // =========================================================================
-    // 5. HELPERS, IDENTITY RESOLVERS & SAMPLE MEDIA GENERATORS
+    // 5. UTILITY & IDENTITY HELPERS
     // =========================================================================
     function escapeHtml(str) {
-      if (!str) return '';
-      return String(str)
+      return String(str ?? '')
         .replace(/&/g, '&amp;')
         .replace(/</g, '&lt;')
         .replace(/>/g, '&gt;')
@@ -941,624 +783,413 @@
         .replace(/'/g, '&#39;');
     }
 
-    function formatTime(ms) {
-      return new Date(ms).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+    function normalizeEmail(email) {
+      return (email || '').trim().toLowerCase();
     }
 
-    function formatDateDivider(ms) {
-      const d = new Date(ms);
+    function getAvatarForEmail(email) {
+      const norm = normalizeEmail(email);
+      return PROFILE_AVATARS[norm] || '💖';
+    }
+
+    function getPartnerEmail() {
+      const myEmail = normalizeEmail(state.user?.email);
+      if (PARTNER_MAP[myEmail]) return PARTNER_MAP[myEmail];
+      // Fallback: find any other email in messages or settings
+      const otherMsg = state.messages.find(m => normalizeEmail(m.senderEmail) && normalizeEmail(m.senderEmail) !== myEmail);
+      if (otherMsg) return normalizeEmail(otherMsg.senderEmail);
+      return myEmail === 'lichu@scafu.app' ? 'ammu@scafu.app' : 'lichu@scafu.app';
+    }
+
+    function getDisplayNameForEmail(email, fallbackName = '') {
+      const norm = normalizeEmail(email);
+      const saved = state.settings?.nicknames?.[norm];
+      if (saved && saved.trim()) return saved.trim();
+      if (fallbackName && fallbackName.trim()) return fallbackName.trim();
+      if (DEFAULT_NAMES[norm]) return DEFAULT_NAMES[norm];
+      return norm ? norm.split('@')[0] : 'Love';
+    }
+
+    function formatTime(ts) {
+      const d = new Date(ts || Date.now());
+      return d.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+    }
+
+    function formatDuration(sec) {
+      const s = Math.max(0, Math.round(sec || 0));
+      const m = Math.floor(s / 60);
+      const r = s % 60;
+      return `${m}:${r < 10 ? '0' : ''}${r}`;
+    }
+
+    function formatDateDivider(ts) {
+      const d = new Date(ts);
       const today = new Date();
       const yesterday = new Date();
       yesterday.setDate(today.getDate() - 1);
-      if (d.toDateString() === today.toDateString()) return 'Today 💕';
+
+      if (d.toDateString() === today.toDateString()) return 'Today';
       if (d.toDateString() === yesterday.toDateString()) return 'Yesterday';
       return d.toLocaleDateString([], { weekday: 'short', month: 'short', day: 'numeric' });
     }
 
-    function formatDuration(sec) {
-      const safe = Math.max(0, Math.floor(isFinite(sec) ? sec : 0));
-      const m = Math.floor(safe / 60);
-      const s = safe % 60;
-      return `${m}:${String(s).padStart(2, '0')}`;
-    }
-
     function showToast(message, type = 'info') {
-      const el = document.createElement('div');
-      const styles = {
-        info: 'bg-white/95 border-[#FFB3D9] text-[#4A1533]',
-        success: 'bg-[#FFF5FA]/95 border-[#FF4D94] text-[#4A1533]',
-        error: 'bg-[#FFF0F4]/95 border-[#FF2E82] text-[#9E0E4B]'
-      };
-      const icon = { info: '🎀', success: '💖', error: '🥺' };
-      el.className = `pointer-events-auto flex items-center gap-2.5 px-4 py-2.5 rounded-full border-2 backdrop-blur-xl shadow-[0_10px_28px_rgba(255,77,148,0.22)] text-xs sm:text-sm font-bold animate-toast-pop ${styles[type] || styles.info}`;
-      el.innerHTML = `<span class="text-sm shrink-0">${icon[type] || '🎀'}</span><span class="leading-snug">${escapeHtml(message)}</span>`;
-      dom.toastContainer.appendChild(el);
+      const toast = document.createElement('div');
+      const bg = type === 'error'
+        ? 'bg-[#FFE3EE] text-[#B80D53] border-[#FF85B8]'
+        : 'bg-white/95 text-[#4A1533] border-[#FFB3D9]';
+      toast.className = `px-4 py-2 rounded-full border-2 shadow-lg text-xs font-extrabold ${bg} animate-fade-slide-up`;
+      toast.textContent = message;
+      dom.toastContainer.appendChild(toast);
       setTimeout(() => {
-        el.style.transition = 'opacity 0.28s ease, transform 0.28s ease';
-        el.style.opacity = '0';
-        el.style.transform = 'translateY(-8px) scale(0.95)';
-        setTimeout(() => el.remove(), 300);
-      }, 3400);
+        toast.style.opacity = '0';
+        toast.style.transition = 'opacity 0.25s ease';
+        setTimeout(() => toast.remove(), 260);
+      }, 2800);
     }
 
-    function showSigninError(msg) {
-      dom.signinErrorText.textContent = msg;
-      dom.signinError.classList.remove('hidden');
+    function spawnHeartBurst(anchorEl) {
+      try {
+        const rect = anchorEl ? anchorEl.getBoundingClientRect() : { left: window.innerWidth / 2, top: window.innerHeight / 2, width: 0, height: 0 };
+        const cx = rect.left + rect.width / 2;
+        const cy = rect.top + rect.height / 2;
+        const hearts = ['💖', '💕', '✨', '🩷', '💘'];
+
+        for (let i = 0; i < 6; i++) {
+          const p = document.createElement('span');
+          p.className = 'burst-particle';
+          p.textContent = hearts[i % hearts.length];
+          const angle = (Math.PI * 2 * i) / 6 + (Math.random() * 0.5 - 0.25);
+          const dist = 28 + Math.random() * 34;
+          p.style.left = `${cx}px`;
+          p.style.top = `${cy}px`;
+          p.style.setProperty('--tx', `${Math.cos(angle) * dist}px`);
+          p.style.setProperty('--ty', `${Math.sin(angle) * dist - 14}px`);
+          document.body.appendChild(p);
+          setTimeout(() => p.remove(), 750);
+        }
+      } catch (_) {}
     }
 
-    function clearSigninError() {
-      dom.signinError.classList.add('hidden');
-    }
-
-    function friendlyAuthError(code) {
-      switch (code) {
-        case 'auth/invalid-credential':
-        case 'auth/wrong-password':
-        case 'auth/user-not-found':
-          return 'Incorrect email or password. Please double-check and try again.';
-        case 'auth/invalid-email':
-          return 'Please enter a valid email address.';
-        case 'auth/too-many-requests':
-          return 'Too many login attempts. Please wait a moment and try again.';
-        case 'auth/network-request-failed':
-          return 'Network error — please check your internet connection.';
-        case 'auth/user-disabled':
-          return 'This account has been disabled in Firebase.';
-        default:
-          return 'Could not sign in right now. Please check your credentials.';
+    function initFloatingHearts() {
+      const symbols = ['💖', '💕', '🩷', '✨', '💗'];
+      for (let i = 0; i < 14; i++) {
+        const el = document.createElement('span');
+        el.className = 'bg-heart';
+        el.textContent = symbols[i % symbols.length];
+        el.style.left = `${Math.random() * 96}%`;
+        el.style.fontSize = `${14 + Math.random() * 16}px`;
+        el.style.animationDuration = `${14 + Math.random() * 14}s`;
+        el.style.animationDelay = `${-Math.random() * 20}s`;
+        dom.floatingHeartsLayer.appendChild(el);
       }
-    }
-
-    function isMessageFromCurrentUser(msg) {
-      if (!state.currentUser || !msg) return false;
-      if (msg.senderUid && state.currentUser.uid) {
-        return msg.senderUid === state.currentUser.uid;
-      }
-      if (msg.senderEmail && state.currentUser.email) {
-        return msg.senderEmail.toLowerCase() === state.currentUser.email.toLowerCase();
-      }
-      return false;
-    }
-
-    function getMyDisplayName() {
-      const uid = state.currentUser?.uid;
-      if (uid && state.settings.displayNames[uid]) {
-        return state.settings.displayNames[uid];
-      }
-      if (state.currentUser?.email) {
-        const prefix = state.currentUser.email.split('@')[0];
-        return prefix.charAt(0).toUpperCase() + prefix.slice(1);
-      }
-      return 'Me';
-    }
-
-    function getPartnerUid() {
-      const myUid = state.currentUser?.uid;
-      // Look for the other partner's UID from settings or existing messages
-      const otherSettingUid = Object.keys(state.settings.displayNames).find(k => k && k !== myUid);
-      if (otherSettingUid) return otherSettingUid;
-      const otherMsg = state.messages.find(m => (m.senderUid || m.senderId) && (m.senderUid || m.senderId) !== myUid);
-      return otherMsg ? (otherMsg.senderUid || otherMsg.senderId) : null;
-    }
-
-    function getPartnerDisplayName() {
-      const pUid = getPartnerUid();
-      if (pUid && state.settings.displayNames[pUid]) {
-        return state.settings.displayNames[pUid];
-      }
-      return state.settings.partnerFallback || 'My Love';
-    }
-
-    function getSenderLabel(senderUid, fallbackName) {
-      if (senderUid && state.settings.displayNames[senderUid]) {
-        return state.settings.displayNames[senderUid];
-      }
-      if (state.currentUser && senderUid === state.currentUser.uid) {
-        return getMyDisplayName();
-      }
-      return fallbackName || getPartnerDisplayName();
-    }
-
-    function getAvatarByEmail(email) {
-      const key = (email || '').trim().toLowerCase();
-      return PROFILE_AVATARS[key] || '🎀';
-    }
-
-    function getMyAvatar() {
-      return getAvatarByEmail(state.currentUser?.email);
-    }
-
-    function getPartnerAvatar() {
-      const myEmail = (state.currentUser?.email || '').trim().toLowerCase();
-      if (myEmail === 'lichu@scafu.app') return PROFILE_AVATARS['ammu@scafu.app'];
-      if (myEmail === 'ammu@scafu.app') return PROFILE_AVATARS['lichu@scafu.app'];
-      const myUid = state.currentUser?.uid;
-      const otherMsg = state.messages.find(m => (m.senderUid || m.senderId) && (m.senderUid || m.senderId) !== myUid && m.senderEmail);
-      return otherMsg ? getAvatarByEmail(otherMsg.senderEmail) : '🎀';
-    }
-
-    function getSenderAvatar(msg) {
-      if (msg && msg.senderEmail) {
-        return getAvatarByEmail(msg.senderEmail);
-      }
-      return isMessageFromCurrentUser(msg) ? getMyAvatar() : getPartnerAvatar();
     }
 
     // =========================================================================
-    // 6. FIREBASE AUTHENTICATION, FIRESTORE SUBSCRIPTIONS & SEEN RECEIPTS
+    // 6. WALLPAPER & HEADER SYNC
     // =========================================================================
-    function initAuthAndApp() {
-      try {
-        const app = initializeApp(MY_FIREBASE_CONFIG);
-        auth = getAuth(app);
-        db = getFirestore(app);
-
-        // Persistent session listener
-        onAuthStateChanged(auth, (user) => {
-          dom.authLoading.classList.add('hidden');
-          if (user) {
-            state.currentUser = { uid: user.uid, email: user.email || '' };
-            enterChatView();
-          } else {
-            state.currentUser = null;
-            teardownRealtimeListeners();
-            showSignInView();
-          }
-        });
-      } catch (err) {
-        console.error('Firebase init error:', err);
-        dom.authLoading.classList.add('hidden');
-        showSignInView();
-        showSigninError('Firebase initialization error. Please refresh and try again.');
+    function applyWallpaper() {
+      const wp = state.settings?.wallpaper || { type: 'preset', value: 'bubblegum' };
+      if (wp.type === 'image' && wp.value) {
+        dom.chatScrollArea.style.backgroundImage = `linear-gradient(rgba(30, 8, 22, 0.14), rgba(30, 8, 22, 0.14)), url("${wp.value}")`;
+      } else {
+        const preset = WALLPAPER_PRESETS.find(p => p.id === wp.value) || WALLPAPER_PRESETS[0];
+        dom.chatScrollArea.style.backgroundImage = preset.css;
       }
+      renderWallpaperPresets();
     }
 
-    function teardownRealtimeListeners() {
-      if (unsubMessages) {
-        unsubMessages();
-        unsubMessages = null;
-      }
-      if (unsubSettings) {
-        unsubSettings();
-        unsubSettings = null;
-      }
+    function renderWallpaperPresets() {
+      const currentWp = state.settings?.wallpaper || { type: 'preset', value: 'bubblegum' };
+      dom.wallpaperPresetsGrid.innerHTML = WALLPAPER_PRESETS.map(p => {
+        const isSelected = currentWp.type === 'preset' && currentWp.value === p.id;
+        return `
+          <button
+            type="button"
+            data-wallpaper-preset="${p.id}"
+            class="group flex flex-col items-center gap-1.5 p-1.5 rounded-2xl border-2 transition-all bouncy ${
+              isSelected ? 'border-[#FF2E82] bg-[#FFF0F7] shadow-sm' : 'border-transparent hover:border-[#FFB3D9]'
+            }"
+          >
+            <div class="w-full h-14 rounded-xl border border-white shadow-inner" style="background: ${p.css}"></div>
+            <span class="text-[11px] font-bold text-[#4A1533]">${p.name}</span>
+          </button>
+        `;
+      }).join('');
     }
 
-    function showSignInView() {
-      stopActiveAudio();
-      dom.chatShell.classList.add('hidden');
-      dom.signinScreen.classList.remove('hidden');
-      clearSigninError();
+    function updateHeaderUI() {
+      if (!state.user) return;
+      const partnerEmail = getPartnerEmail();
+      const partnerName = getDisplayNameForEmail(partnerEmail);
+      const partnerAvatar = getAvatarForEmail(partnerEmail);
+
+      dom.headerPartnerAvatar.textContent = partnerAvatar;
+      dom.headerPartnerName.textContent = partnerName;
+      dom.headerStatusText.textContent = 'Live • Scafu';
+      dom.messageInput.placeholder = `Message ${partnerName}...`;
     }
 
-    function enterChatView() {
-      dom.signinScreen.classList.add('hidden');
-      dom.chatShell.classList.remove('hidden');
-
-      dom.statusDot.className = 'absolute -bottom-0.5 -right-0.5 w-3.5 h-3.5 rounded-full bg-emerald-400 border-2 border-white shadow-[0_0_8px_rgba(52,211,153,0.85)]';
-      dom.headerStatusText.textContent = 'Live';
-
-      subscribeToFirestore();
-      applyWallpaper();
-      renderHeader();
-      renderMessages();
-      scrollToBottom(false);
-    }
-
-    // Batch-mark unread partner messages as seen when the chat tab is visible
-    async function markPartnerMessagesAsSeen() {
-      if (!db || !state.currentUser || state.isMarkingSeen) return;
-      if (document.visibilityState !== 'visible') return;
-
-      const myUid = state.currentUser.uid;
-      const unreadPartnerMsgs = state.messages.filter((msg) => {
-        const sender = msg.senderId || msg.senderUid;
-        return sender && sender !== myUid && !msg.seen;
-      });
-
-      if (unreadPartnerMsgs.length === 0) return;
-
-      state.isMarkingSeen = true;
-      try {
-        const batch = writeBatch(db);
-        unreadPartnerMsgs.forEach((msg) => {
-          batch.update(doc(db, 'messages', msg.id), {
-            seen: true,
-            seenAt: serverTimestamp()
-          });
-        });
-        await batch.commit();
-      } catch (err) {
-        console.warn('Could not mark messages as seen:', err);
-      } finally {
-        state.isMarkingSeen = false;
-      }
+    // =========================================================================
+    // 7. FIRESTORE REAL-TIME SUBSCRIPTIONS & READ RECEIPTS
+    // =========================================================================
+    function cleanupSubscriptions() {
+      if (state.unsubMessages) { state.unsubMessages(); state.unsubMessages = null; }
+      if (state.unsubSettings) { state.unsubSettings(); state.unsubSettings = null; }
     }
 
     function subscribeToFirestore() {
-      teardownRealtimeListeners();
+      cleanupSubscriptions();
 
-      // 1. Subscribe to couple/settings document for display names & wallpaper
+      // 1) Couple Settings (nicknames + wallpaper)
       const settingsRef = doc(db, 'couple', 'settings');
-      unsubSettings = onSnapshot(
-        settingsRef,
-        (docSnap) => {
-          if (docSnap.exists()) {
-            const data = docSnap.data();
-            if (data.displayNames && typeof data.displayNames === 'object') {
-              state.settings.displayNames = { ...state.settings.displayNames, ...data.displayNames };
-            }
-            if (data.partnerFallback) {
-              state.settings.partnerFallback = data.partnerFallback;
-            }
-            if (data.wallpaper && typeof data.wallpaper === 'object') {
-              state.settings.wallpaper = data.wallpaper;
-              applyWallpaper();
-              renderWallpaperPresets();
-            }
-            renderHeader();
-            renderMessages();
-          }
-        },
-        (err) => {
-          console.warn('Settings sync error:', err);
+      state.unsubSettings = onSnapshot(settingsRef, (snap) => {
+        if (snap.exists()) {
+          const data = snap.data();
+          state.settings = {
+            nicknames: data.nicknames || {},
+            wallpaper: data.wallpaper || { type: 'preset', value: 'bubblegum' }
+          };
         }
-      );
+        updateHeaderUI();
+        applyWallpaper();
+        renderMessages(false);
+      }, (err) => {
+        console.error('Settings listener error:', err);
+      });
 
-      // 2. Subscribe to single `messages` collection (sorted by createdAt in JS memory)
-      const msgsCol = collection(db, 'messages');
-      unsubMessages = onSnapshot(
-        msgsCol,
-        (snapshot) => {
-          const fetched = [];
-          snapshot.forEach((docSnap) => {
-            fetched.push({ id: docSnap.id, ...docSnap.data() });
-          });
-          fetched.sort((a, b) => (a.createdAt || 0) - (b.createdAt || 0));
+      // 2) Messages Stream
+      const msgsQuery = query(collection(db, 'messages'), orderBy('createdAt', 'asc'));
+      state.unsubMessages = onSnapshot(msgsQuery, (snap) => {
+        const wasNearBottom = isChatNearBottom();
+        const prevCount = state.messages.length;
 
-          const nearBottom = isViewportNearBottom();
-          state.messages = fetched;
-          renderHeader();
-          renderMessages();
-          if (nearBottom) scrollToBottom(true);
+        state.messages = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+        renderMessages(wasNearBottom || state.messages.length > prevCount);
+        markPartnerMessagesAsSeen();
+      }, (err) => {
+        console.error('Messages listener error:', err);
+        showToast('Could not sync messages. Check Firestore rules.', 'error');
+      });
+    }
 
-          // Automatically mark partner's unread messages as seen
-          markPartnerMessagesAsSeen();
-        },
-        (err) => {
-          console.error('Messages sync error:', err);
-          showToast('Sync error — check your Firestore rules for your email.', 'error');
-        }
-      );
+    async function markPartnerMessagesAsSeen() {
+      if (!state.user || document.visibilityState !== 'visible') return;
+      const myUid = state.user.uid;
+      const unread = state.messages.filter(m => m.senderUid && m.senderUid !== myUid && m.seen !== true);
+      if (unread.length === 0) return;
+
+      try {
+        const batch = writeBatch(db);
+        const now = Date.now();
+        unread.forEach(m => {
+          batch.update(doc(db, 'messages', m.id), { seen: true, seenAt: now });
+        });
+        await batch.commit();
+      } catch (err) {
+        console.error('Failed to mark messages seen:', err);
+      }
+    }
+
+    function isChatNearBottom() {
+      const el = dom.chatScrollArea;
+      return el.scrollHeight - el.scrollTop - el.clientHeight < 140;
+    }
+
+    function scrollToBottom(smooth = true) {
+      dom.chatScrollArea.scrollTo({
+        top: dom.chatScrollArea.scrollHeight,
+        behavior: smooth ? 'smooth' : 'auto'
+      });
     }
 
     // =========================================================================
-    // 7. CRUD OPERATIONS (Firestore)
+    // 8. PERSISTENCE ACTIONS (Send, React, Delete, Settings, Wallpaper)
     // =========================================================================
-    async function persistMessage(payload) {
-      if (!state.currentUser || !db) return null;
-
-      const msg = {
-        ...payload,
-        senderId: state.currentUser.uid,
-        senderUid: state.currentUser.uid,
-        senderEmail: state.currentUser.email,
-        senderName: getMyDisplayName(),
+    async function persistSendMessage({ text = '', mediaType = 'text', mediaUrl = '', duration = 0 }) {
+      if (!state.user) return;
+      const myEmail = normalizeEmail(state.user.email);
+      const payload = {
+        senderUid: state.user.uid,
+        senderEmail: myEmail,
+        senderName: getDisplayNameForEmail(myEmail),
+        text: text.trim(),
+        mediaType,
+        mediaUrl,
+        duration,
+        replyTo: state.replyingTo ? { ...state.replyingTo } : null,
+        reactions: {},
         seen: false,
         seenAt: null,
         createdAt: Date.now()
       };
 
       try {
-        const docRef = await addDoc(collection(db, 'messages'), msg);
+        await addDoc(collection(db, 'messages'), payload);
+        clearReplyState();
+        clearStagedImage();
         scrollToBottom(true);
-        return docRef.id;
       } catch (err) {
-        console.error('Send message failed:', err);
-        showToast('Could not send message. Check Firestore rules or media size.', 'error');
-        return null;
+        console.error('Send error:', err);
+        showToast('Failed to send message. Try again!', 'error');
       }
     }
 
-    async function persistToggleReaction(msgId, emoji, triggerEl = null) {
-      if (!state.currentUser || !db) return;
-      const target = state.messages.find(m => m.id === msgId);
-      if (!target) return;
+    async function persistToggleReaction(msgId, emoji, anchorEl) {
+      if (!state.user || !msgId || !emoji) return;
+      const msg = state.messages.find(m => m.id === msgId);
+      if (!msg) return;
 
-      const myUid = state.currentUser.uid;
-      const reactions = JSON.parse(JSON.stringify(target.reactions || {}));
-      const list = Array.isArray(reactions[emoji]) ? reactions[emoji] : [];
-      let added = false;
+      const myUid = state.user.uid;
+      const nextReactions = { ...(msg.reactions || {}) };
+      const currentUsers = Array.isArray(nextReactions[emoji]) ? [...nextReactions[emoji]] : [];
+      const idx = currentUsers.indexOf(myUid);
 
-      if (list.includes(myUid)) {
-        reactions[emoji] = list.filter(u => u !== myUid);
-        if (reactions[emoji].length === 0) delete reactions[emoji];
+      if (idx >= 0) {
+        currentUsers.splice(idx, 1);
       } else {
-        reactions[emoji] = [...list, myUid];
-        added = true;
+        currentUsers.push(myUid);
+        spawnHeartBurst(anchorEl);
       }
 
-      if (added && triggerEl) spawnHeartBurst(triggerEl, emoji);
+      if (currentUsers.length === 0) {
+        delete nextReactions[emoji];
+      } else {
+        nextReactions[emoji] = currentUsers;
+      }
 
       try {
-        await updateDoc(doc(db, 'messages', msgId), { reactions });
+        await updateDoc(doc(db, 'messages', msgId), { reactions: nextReactions });
       } catch (err) {
-        console.error('Reaction update error:', err);
-        showToast('Could not update reaction', 'error');
+        console.error('Reaction error:', err);
+        showToast('Could not save reaction.', 'error');
       }
     }
 
     async function persistDeleteMessage(msgId) {
-      const target = state.messages.find(m => m.id === msgId);
-      if (!target || !isMessageFromCurrentUser(target)) {
-        showToast('You can only delete your own messages', 'info');
-        return;
-      }
-
-      if (state.playingMsgId === msgId) stopActiveAudio();
-
+      if (!state.user || !msgId) return;
       try {
         await deleteDoc(doc(db, 'messages', msgId));
-        showToast('Message deleted', 'info');
+        showToast('Message deleted');
       } catch (err) {
-        console.error('Delete message error:', err);
-        showToast('Could not delete message', 'error');
+        console.error('Delete error:', err);
+        showToast('Could not delete message.', 'error');
       }
-    }
-
-    async function persistCoupleSettings(myName, partnerName) {
-      const myUid = state.currentUser?.uid;
-      const partnerUid = getPartnerUid();
-
-      const updatedNames = { ...state.settings.displayNames };
-      if (myUid) updatedNames[myUid] = myName;
-      if (partnerUid) updatedNames[partnerUid] = partnerName;
-
-      state.settings.displayNames = updatedNames;
-      state.settings.partnerFallback = partnerName;
-
-      if (db && state.currentUser) {
-        try {
-          await setDoc(
-            doc(db, 'couple', 'settings'),
-            {
-              displayNames: updatedNames,
-              partnerFallback: partnerName,
-              updatedAt: Date.now()
-            },
-            { merge: true }
-          );
-          showToast('Nicknames saved! 💖', 'success');
-        } catch (err) {
-          console.error('Save settings failed:', err);
-          showToast('Could not save nicknames to cloud.', 'error');
-        }
-      }
-
-      renderHeader();
-      renderMessages();
     }
 
     async function persistWallpaper(wallpaperObj) {
-      state.settings.wallpaper = wallpaperObj;
-      applyWallpaper();
-      renderWallpaperPresets();
-
-      if (db && state.currentUser) {
-        try {
-          await setDoc(
-            doc(db, 'couple', 'settings'),
-            {
-              wallpaper: wallpaperObj,
-              updatedAt: Date.now()
-            },
-            { merge: true }
-          );
-          showToast('Wallpaper updated for both of you! 🎨', 'success');
-        } catch (err) {
-          console.error('Save wallpaper failed:', err);
-          showToast('Could not save wallpaper. Try a smaller photo.', 'error');
-        }
-      }
-    }
-
-    function applyWallpaper() {
-      const wp = state.settings.wallpaper || { type: 'preset', value: 'default' };
-      const layer = dom.chatWallpaperLayer;
-      const overlay = dom.chatWallpaperOverlay;
-      if (!layer || !overlay) return;
-
-      if (wp.type === 'custom' && wp.value) {
-        layer.style.backgroundImage = `url("${wp.value}")`;
-        layer.style.backgroundSize = 'cover';
-        layer.style.backgroundRepeat = 'no-repeat';
-        layer.style.backgroundPosition = 'center';
-        overlay.style.background = 'rgba(255, 245, 250, 0.24)';
-      } else {
-        const preset = WALLPAPER_PRESETS.find(p => p.id === wp.value) || WALLPAPER_PRESETS[0];
-        layer.style.backgroundImage = preset.bg === 'transparent' ? 'none' : preset.bg;
-        layer.style.backgroundSize = preset.isPattern ? '64px 64px' : 'cover';
-        layer.style.backgroundRepeat = preset.isPattern ? 'repeat' : 'no-repeat';
-        layer.style.backgroundPosition = 'center';
-        overlay.style.background = preset.overlay || 'transparent';
-      }
-    }
-
-    function renderWallpaperPresets() {
-      if (!dom.wallpaperPresetsGrid) return;
-      const wp = state.settings.wallpaper || { type: 'preset', value: 'default' };
-      dom.wallpaperPresetsGrid.innerHTML = WALLPAPER_PRESETS.map((preset) => {
-        const active = wp.type === 'preset' && wp.value === preset.id;
-        return `
-          <button
-            type="button"
-            data-select-wallpaper="${preset.id}"
-            class="group flex flex-col items-center gap-1.5 p-2 rounded-2xl border-2 transition-all bouncy ${
-              active ? 'border-[#FF2E82] bg-[#FFF0F7] shadow-sm' : 'border-[#FFE0EF] bg-white hover:border-[#FF85C0]'
-            }"
-          >
-            <span class="w-full h-12 rounded-xl border border-[#FFD0E7]/70 block shadow-inner relative overflow-hidden" style="background: ${preset.swatch};">
-              ${active ? '<span class="absolute top-1 right-1 w-4 h-4 rounded-full bg-[#FF2E82] text-white text-[10px] flex items-center justify-center font-bold">✓</span>' : ''}
-            </span>
-            <span class="text-[11px] font-bold ${active ? 'text-[#DB1969]' : 'text-[#7D3B5E]'}">${preset.label}</span>
-          </button>
-        `;
-      }).join('');
-    }
-
-    async function processWallpaperFile(file) {
-      if (!file || !file.type.startsWith('image/')) {
-        showToast('Please select a valid image file', 'error');
-        return;
-      }
-
       try {
-        const imgUrl = URL.createObjectURL(file);
-        const img = new Image();
-        await new Promise((resolve, reject) => {
-          img.onload = resolve;
-          img.onerror = reject;
-          img.src = imgUrl;
-        });
-
-        let width = img.naturalWidth;
-        let height = img.naturalHeight;
-        if (width > MAX_WALLPAPER_DIM || height > MAX_WALLPAPER_DIM) {
-          const ratio = Math.min(MAX_WALLPAPER_DIM / width, MAX_WALLPAPER_DIM / height);
-          width = Math.round(width * ratio);
-          height = Math.round(height * ratio);
-        }
-
-        const canvas = document.createElement('canvas');
-        const ctx = canvas.getContext('2d');
-        const draw = (w, h, q) => {
-          canvas.width = w;
-          canvas.height = h;
-          ctx.fillStyle = '#FFF5FA';
-          ctx.fillRect(0, 0, w, h);
-          ctx.drawImage(img, 0, 0, w, h);
-          return canvas.toDataURL('image/jpeg', q);
-        };
-
-        let quality = 0.72;
-        let dataUrl = draw(width, height, quality);
-        while (dataUrl.length > MAX_WALLPAPER_CHARS && quality > 0.3) {
-          quality -= 0.1;
-          width = Math.round(width * 0.85);
-          height = Math.round(height * 0.85);
-          dataUrl = draw(width, height, quality);
-        }
-
-        URL.revokeObjectURL(imgUrl);
-        dom.wallpaperModal.classList.add('hidden');
-        await persistWallpaper({ type: 'custom', value: dataUrl });
+        await setDoc(doc(db, 'couple', 'settings'), { wallpaper: wallpaperObj }, { merge: true });
+        showToast('Wallpaper updated for both of you! 🎨');
       } catch (err) {
-        console.error('Wallpaper upload error:', err);
-        showToast('Could not process that wallpaper image', 'error');
-      } finally {
-        dom.wallpaperFileInput.value = '';
+        console.error('Wallpaper save error:', err);
+        showToast('Could not save wallpaper.', 'error');
+      }
+    }
+
+    async function persistNicknames(myName, partnerName) {
+      if (!state.user) return;
+      const myEmail = normalizeEmail(state.user.email);
+      const partnerEmail = getPartnerEmail();
+      const updatedNicknames = {
+        ...(state.settings.nicknames || {}),
+        [myEmail]: myName.trim(),
+        [partnerEmail]: partnerName.trim()
+      };
+
+      try {
+        await setDoc(doc(db, 'couple', 'settings'), { nicknames: updatedNicknames }, { merge: true });
+        showToast('Nicknames saved! 💕');
+      } catch (err) {
+        console.error('Nicknames save error:', err);
+        showToast('Could not save nicknames.', 'error');
       }
     }
 
     // =========================================================================
-    // 8. IMAGE COMPRESSION & STAGING (Canvas: max 900px, JPEG, <350KB)
+    // 9. IMAGE COMPRESSION (Chat Photos & Custom Wallpaper)
     // =========================================================================
-    async function processImageFile(file) {
-      if (!file || !file.type.startsWith('image/')) {
-        showToast('Please select a valid image file', 'error');
-        return;
-      }
+    function compressImageFile(file, maxDim = 1080, maxKB = 300) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onerror = () => reject(new Error('Failed to read image'));
+        reader.onload = () => {
+          const img = new Image();
+          img.onerror = () => reject(new Error('Invalid image'));
+          img.onload = () => {
+            let { width, height } = img;
+            if (width > maxDim || height > maxDim) {
+              const ratio = Math.min(maxDim / width, maxDim / height);
+              width = Math.round(width * ratio);
+              height = Math.round(height * ratio);
+            }
 
-      try {
-        const imgUrl = URL.createObjectURL(file);
-        const img = new Image();
-        await new Promise((resolve, reject) => {
-          img.onload = resolve;
-          img.onerror = reject;
-          img.src = imgUrl;
-        });
+            const canvas = document.createElement('canvas');
+            canvas.width = width;
+            canvas.height = height;
+            const ctx = canvas.getContext('2d');
+            ctx.drawImage(img, 0, 0, width, height);
 
-        let width = img.naturalWidth;
-        let height = img.naturalHeight;
-        if (width > MAX_IMAGE_DIM || height > MAX_IMAGE_DIM) {
-          const ratio = Math.min(MAX_IMAGE_DIM / width, MAX_IMAGE_DIM / height);
-          width = Math.round(width * ratio);
-          height = Math.round(height * ratio);
-        }
+            let quality = 0.82;
+            let dataUrl = canvas.toDataURL('image/jpeg', quality);
+            while (Math.round((dataUrl.length * 3) / 4 / 1024) > maxKB && quality > 0.25) {
+              quality -= 0.1;
+              dataUrl = canvas.toDataURL('image/jpeg', quality);
+            }
 
-        const canvas = document.createElement('canvas');
-        const ctx = canvas.getContext('2d');
-        const drawCompressed = (w, h, q) => {
-          canvas.width = w;
-          canvas.height = h;
-          ctx.fillStyle = '#FFF5FA';
-          ctx.fillRect(0, 0, w, h);
-          ctx.drawImage(img, 0, 0, w, h);
-          return canvas.toDataURL('image/jpeg', q);
+            // Small thumbnail for reply quotes
+            const tCanvas = document.createElement('canvas');
+            const tScale = Math.min(80 / width, 80 / height, 1);
+            tCanvas.width = Math.max(1, Math.round(width * tScale));
+            tCanvas.height = Math.max(1, Math.round(height * tScale));
+            tCanvas.getContext('2d').drawImage(img, 0, 0, tCanvas.width, tCanvas.height);
+            const thumbUrl = tCanvas.toDataURL('image/jpeg', 0.6);
+
+            const sizeKB = Math.round((dataUrl.length * 3) / 4 / 1024);
+            resolve({ dataUrl, thumbUrl, width, height, sizeKB });
+          };
+          img.src = reader.result;
         };
+        reader.readAsDataURL(file);
+      });
+    }
 
-        let quality = 0.74;
-        let dataUrl = drawCompressed(width, height, quality);
-
-        // Keep strictly under 350KB for Firestore-only storage
-        while (dataUrl.length > MAX_IMAGE_DATAURL_CHARS && quality > 0.35) {
-          quality -= 0.12;
-          width = Math.round(width * 0.85);
-          height = Math.round(height * 0.85);
-          dataUrl = drawCompressed(width, height, quality);
-        }
-
-        // Tiny 64px thumbnail for quoted replies
-        const tCanvas = document.createElement('canvas');
-        const tRatio = Math.min(64 / width, 64 / height, 1);
-        tCanvas.width = Math.max(24, Math.round(width * tRatio));
-        tCanvas.height = Math.max(24, Math.round(height * tRatio));
-        tCanvas.getContext('2d').drawImage(img, 0, 0, tCanvas.width, tCanvas.height);
-        const thumbUrl = tCanvas.toDataURL('image/jpeg', 0.55);
-
-        URL.revokeObjectURL(imgUrl);
-
-        const sizeKB = Math.max(1, Math.round((dataUrl.length * 0.75) / 1024));
-        state.stagedImage = { dataUrl, thumbUrl, width: canvas.width, height: canvas.height, sizeKB };
-        renderStagedImage();
+    async function handleImageFileSelected(file) {
+      if (!file || !file.type.startsWith('image/')) return;
+      try {
+        const compressed = await compressImageFile(file, 1080, 310);
+        state.stagedImage = compressed;
+        dom.stagedImagePreview.src = compressed.dataUrl;
+        dom.stagedImageMeta.textContent = `${compressed.width}×${compressed.height} • ${compressed.sizeKB} KB`;
+        dom.imageStageBanner.classList.remove('hidden');
         dom.messageInput.focus();
       } catch (err) {
-        console.error('Image compression error:', err);
-        showToast('Could not process that photo', 'error');
+        console.error(err);
+        showToast('Could not process that image.', 'error');
       }
-    }
-
-    function renderStagedImage() {
-      if (!state.stagedImage) {
-        dom.imagePreviewStrip.classList.add('hidden');
-        return;
-      }
-      dom.stagedImageThumb.src = state.stagedImage.dataUrl;
-      dom.stagedImageMeta.textContent = `${state.stagedImage.width}×${state.stagedImage.height} • ${state.stagedImage.sizeKB} KB JPEG`;
-      dom.imagePreviewStrip.classList.remove('hidden');
     }
 
     function clearStagedImage() {
       state.stagedImage = null;
+      dom.imageStageBanner.classList.add('hidden');
+      dom.stagedImagePreview.src = '';
       dom.imageFileInput.value = '';
-      renderStagedImage();
     }
 
     // =========================================================================
-    // 9. VOICE NOTE RECORDER (MediaRecorder 24kbps + 60s Cap, <400KB)
+    // 10. VOICE NOTE RECORDER & CUSTOM AUDIO PLAYER
     // =========================================================================
-    function buildLiveWaveformBars() {
-      dom.liveWaveform.innerHTML = '';
-      for (let i = 0; i < WAVEFORM_BARS; i++) {
+    function initVisualizerBars() {
+      dom.recordVisualizer.innerHTML = '';
+      for (let i = 0; i < 16; i++) {
         const bar = document.createElement('div');
-        bar.className = 'w-1.5 rounded-full bg-gradient-to-t from-[#FF2E82] to-[#FF85C0] transition-all duration-75';
-        bar.style.height = '5px';
-        dom.liveWaveform.appendChild(bar);
+        bar.className = 'w-1.5 rounded-full bg-gradient-to-t from-[#FF2E82] to-[#FF94C8] transition-all duration-75';
+        bar.style.height = '6px';
+        dom.recordVisualizer.appendChild(bar);
       }
     }
 
-    function detectAudioMimeType() {
-      if (typeof MediaRecorder === 'undefined') return '';
+    function pickSupportedAudioMime() {
       const candidates = [
         'audio/webm;codecs=opus',
         'audio/webm',
@@ -1566,511 +1197,345 @@
         'audio/ogg;codecs=opus'
       ];
       for (const mime of candidates) {
-        if (MediaRecorder.isTypeSupported(mime)) return mime;
+        if (typeof MediaRecorder !== 'undefined' && MediaRecorder.isTypeSupported(mime)) {
+          return mime;
+        }
       }
       return '';
     }
 
     async function startVoiceRecording() {
-      if (state.isRecording) return;
-
       if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
-        showToast('Microphone recording is not supported in this browser.', 'error');
+        showToast('Microphone is not supported in this browser.', 'error');
         return;
       }
-
-      stopActiveAudio();
 
       try {
+        stopActiveAudio();
         const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
-        state.mediaStream = stream;
+        state.audioStream = stream;
+        state.audioChunks = [];
+        state.recordSeconds = 0;
+        state.isRecordingCancelled = false;
 
-        const mimeType = detectAudioMimeType();
-        state.recordingMimeType = mimeType || 'audio/webm';
-
-        const options = { audioBitsPerSecond: 24000 };
-        if (mimeType) options.mimeType = mimeType;
-
+        const mimeType = pickSupportedAudioMime();
+        const options = mimeType ? { mimeType, audioBitsPerSecond: 32000 } : { audioBitsPerSecond: 32000 };
         const recorder = new MediaRecorder(stream, options);
         state.mediaRecorder = recorder;
-        state.recordedChunks = [];
-        state.sampledAmplitudes = [];
 
         recorder.ondataavailable = (e) => {
-          if (e.data && e.data.size > 0) state.recordedChunks.push(e.data);
+          if (e.data && e.data.size > 0) state.audioChunks.push(e.data);
         };
 
-        // Web Audio API AnalyserNode for live pink equalizer
-        try {
-          const AudioCtx = window.AudioContext || window.webkitAudioContext;
-          const ctx = new AudioCtx();
-          const source = ctx.createMediaStreamSource(stream);
-          const analyser = ctx.createAnalyser();
-          analyser.fftSize = 64;
-          analyser.smoothingTimeConstant = 0.72;
-          source.connect(analyser);
-          state.audioContext = ctx;
-          state.analyser = analyser;
-        } catch (audioErr) {
-          console.warn('Visualizer analyser unavailable:', audioErr);
-        }
+        recorder.onstop = async () => {
+          cleanupRecordingHardware();
+          if (state.isRecordingCancelled || state.audioChunks.length === 0) return;
 
-        buildLiveWaveformBars();
-        state.isRecording = true;
-        state.recordingStartTime = performance.now();
-
-        dom.normalComposer.classList.add('hidden');
-        dom.recordingComposer.classList.remove('hidden');
-        dom.recordingTimer.textContent = '00:00';
-
-        recorder.start(150);
-
-        state.recordingTimerInterval = setInterval(() => {
-          const elapsed = (performance.now() - state.recordingStartTime) / 1000;
-          const m = Math.floor(elapsed / 60);
-          const s = Math.floor(elapsed % 60);
-          dom.recordingTimer.textContent = `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
-          if (elapsed >= MAX_VOICE_SECONDS) {
-            showToast('60-second limit reached — sending your voice note!', 'info');
-            finishVoiceRecording(true);
-          }
-        }, 200);
-
-        const freqData = state.analyser ? new Uint8Array(state.analyser.frequencyBinCount) : null;
-        let lastSampleTick = 0;
-
-        const animateBars = () => {
-          if (!state.isRecording) return;
-          const bars = dom.liveWaveform.children;
-          let avgLevel = 0.2;
-
-          if (state.analyser && freqData) {
-            state.analyser.getByteFrequencyData(freqData);
-            let sum = 0;
-            for (let i = 0; i < bars.length; i++) {
-              const binIdx = Math.floor((i / bars.length) * Math.min(freqData.length, 28));
-              const norm = freqData[binIdx] / 255;
-              sum += norm;
-              const px = Math.max(5, Math.round(norm * 34));
-              bars[i].style.height = `${px}px`;
-              bars[i].style.opacity = String(0.5 + norm * 0.5);
-            }
-            avgLevel = Math.max(0.16, Math.min(1, (sum / bars.length) * 1.7));
-          } else {
-            for (let i = 0; i < bars.length; i++) {
-              const fake = 0.22 + Math.random() * 0.52;
-              bars[i].style.height = `${Math.round(fake * 30)}px`;
-            }
-          }
-
-          const now = performance.now();
-          if (now - lastSampleTick > 90) {
-            state.sampledAmplitudes.push(Number(avgLevel.toFixed(2)));
-            lastSampleTick = now;
-          }
-          state.visualizerRaf = requestAnimationFrame(animateBars);
-        };
-        animateBars();
-
-      } catch (err) {
-        console.error('Microphone error:', err);
-        if (err.name === 'NotAllowedError' || err.name === 'PermissionDeniedError') {
-          showToast('Microphone access denied. Please allow mic permission.', 'error');
-        } else if (err.name === 'NotFoundError') {
-          showToast('No microphone detected on this device.', 'error');
-        } else {
-          showToast('Could not start voice recording.', 'error');
-        }
-        cleanupRecorderResources();
-      }
-    }
-
-    function downsampleWaveform(samples, targetCount = WAVEFORM_BARS) {
-      if (!samples || samples.length === 0) {
-        return Array.from({ length: targetCount }, (_, i) => Number((0.28 + Math.sin(i * 0.45) * 0.22 + 0.2).toFixed(2)));
-      }
-      const result = [];
-      for (let i = 0; i < targetCount; i++) {
-        const start = Math.floor((i * samples.length) / targetCount);
-        const end = Math.max(start + 1, Math.floor(((i + 1) * samples.length) / targetCount));
-        let maxVal = 0.16;
-        for (let j = start; j < end && j < samples.length; j++) {
-          if (samples[j] > maxVal) maxVal = samples[j];
-        }
-        result.push(Number(Math.min(1, Math.max(0.16, maxVal)).toFixed(2)));
-      }
-      return result;
-    }
-
-    function cleanupRecorderResources() {
-      state.isRecording = false;
-      if (state.recordingTimerInterval) clearInterval(state.recordingTimerInterval);
-      if (state.visualizerRaf) cancelAnimationFrame(state.visualizerRaf);
-      if (state.mediaStream) state.mediaStream.getTracks().forEach(t => t.stop());
-      if (state.audioContext && state.audioContext.state !== 'closed') {
-        state.audioContext.close().catch(() => {});
-      }
-      state.mediaRecorder = null;
-      state.mediaStream = null;
-      state.audioContext = null;
-      state.analyser = null;
-      dom.recordingComposer.classList.add('hidden');
-      dom.normalComposer.classList.remove('hidden');
-    }
-
-    function finishVoiceRecording(shouldSend) {
-      if (!state.isRecording || !state.mediaRecorder) {
-        cleanupRecorderResources();
-        return;
-      }
-
-      const elapsedSec = Math.max(0.5, (performance.now() - state.recordingStartTime) / 1000);
-      const waveform = downsampleWaveform(state.sampledAmplitudes);
-      const recorder = state.mediaRecorder;
-      const mimeType = state.recordingMimeType;
-
-      if (!shouldSend) {
-        recorder.onstop = null;
-        try { recorder.stop(); } catch (_) {}
-        cleanupRecorderResources();
-        showToast('Voice note discarded', 'info');
-        return;
-      }
-
-      spawnHeartBurst(dom.sendRecordBtn, '💖');
-
-      recorder.onstop = () => {
-        const blob = new Blob(state.recordedChunks, { type: mimeType });
-        cleanupRecorderResources();
-
-        if (blob.size < 300) {
-          showToast('Voice note was too short', 'info');
-          return;
-        }
-
-        const reader = new FileReader();
-        reader.onloadend = async () => {
-          const audioUrl = reader.result;
-          if (!audioUrl || audioUrl.length > MAX_VOICE_DATAURL_CHARS) {
-            showToast('Voice note exceeded 400KB — try a slightly shorter clip!', 'error');
+          const blob = new Blob(state.audioChunks, { type: recorder.mimeType || 'audio/webm' });
+          const sizeKB = Math.round(blob.size / 1024);
+          if (sizeKB > 550) {
+            showToast('Voice note too large. Keep it under 60s!', 'error');
             return;
           }
 
-          const replyTo = state.replyingTo ? { ...state.replyingTo } : null;
-          clearReplyState();
-
-          await persistMessage({
-            type: 'voice',
-            text: '',
-            audioUrl,
-            audioDuration: Number(elapsedSec.toFixed(1)),
-            waveform,
-            replyTo,
-            reactions: {}
-          });
+          const reader = new FileReader();
+          reader.onloadend = async () => {
+            await persistSendMessage({
+              mediaType: 'voice',
+              mediaUrl: reader.result,
+              duration: Math.max(1, state.recordSeconds)
+            });
+            spawnHeartBurst(dom.sendRecordBtn);
+          };
+          reader.readAsDataURL(blob);
         };
-        reader.readAsDataURL(blob);
-      };
 
-      try {
-        recorder.stop();
+        // Live Web Audio API Visualizer
+        initVisualizerBars();
+        try {
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          state.audioContext = new AudioCtx();
+          const source = state.audioContext.createMediaStreamSource(stream);
+          const analyser = state.audioContext.createAnalyser();
+          analyser.fftSize = 64;
+          source.connect(analyser);
+          const dataArr = new Uint8Array(analyser.frequencyBinCount);
+          const bars = dom.recordVisualizer.children;
+
+          const drawBars = () => {
+            analyser.getByteFrequencyData(dataArr);
+            for (let i = 0; i < bars.length; i++) {
+              const val = dataArr[i] || 0;
+              const h = Math.max(5, Math.min(26, (val / 255) * 26));
+              bars[i].style.height = `${h}px`;
+            }
+            state.visualizerAnimId = requestAnimationFrame(drawBars);
+          };
+          drawBars();
+        } catch (_) {}
+
+        recorder.start(200);
+        dom.composerForm.classList.add('hidden');
+        dom.voiceRecordingBar.classList.remove('hidden');
+        dom.recordTimer.textContent = '0:00';
+
+        state.recordInterval = setInterval(() => {
+          state.recordSeconds++;
+          dom.recordTimer.textContent = formatDuration(state.recordSeconds);
+          if (state.recordSeconds >= 60) {
+            stopAndSendRecording();
+          }
+        }, 1000);
       } catch (err) {
-        console.error('Stop recorder error:', err);
-        cleanupRecorderResources();
+        console.error('Mic error:', err);
+        showToast('Please allow microphone access to record voice notes.', 'error');
       }
     }
 
-    // =========================================================================
-    // 10. CUSTOM INTERACTIVE VOICE NOTE PLAYER
-    // =========================================================================
+    function cleanupRecordingHardware() {
+      if (state.recordInterval) { clearInterval(state.recordInterval); state.recordInterval = null; }
+      if (state.visualizerAnimId) { cancelAnimationFrame(state.visualizerAnimId); state.visualizerAnimId = null; }
+      if (state.audioContext) { try { state.audioContext.close(); } catch (_) {} state.audioContext = null; }
+      if (state.audioStream) { state.audioStream.getTracks().forEach(t => t.stop()); state.audioStream = null; }
+      dom.voiceRecordingBar.classList.add('hidden');
+      dom.composerForm.classList.remove('hidden');
+    }
+
+    function cancelVoiceRecording() {
+      state.isRecordingCancelled = true;
+      if (state.mediaRecorder && state.mediaRecorder.state !== 'inactive') {
+        state.mediaRecorder.stop();
+      } else {
+        cleanupRecordingHardware();
+      }
+    }
+
+    function stopAndSendRecording() {
+      state.isRecordingCancelled = false;
+      if (state.mediaRecorder && state.mediaRecorder.state !== 'inactive') {
+        state.mediaRecorder.stop();
+      }
+    }
+
+    // Single-Active Voice Playback Manager
     function stopActiveAudio() {
-      if (state.audioEl) {
-        state.audioEl.pause();
-        state.audioEl.src = '';
-        state.audioEl = null;
+      if (state.activeAudio) {
+        state.activeAudio.pause();
+        state.activeAudio = null;
       }
-      const prevId = state.playingMsgId;
-      state.playingMsgId = null;
-      if (prevId) updateVoicePlayerDOM(prevId);
+      if (state.activeAudioId) {
+        updateAudioPlayerUI(state.activeAudioId, false, 0, null);
+        state.activeAudioId = null;
+      }
     }
 
-    function toggleVoicePlay(msgId) {
+    function toggleVoicePlayback(msgId) {
       const msg = state.messages.find(m => m.id === msgId);
-      if (!msg || !msg.audioUrl) return;
+      if (!msg || !msg.mediaUrl) return;
 
-      if (state.playingMsgId === msgId && state.audioEl) {
-        if (state.audioEl.paused) {
-          state.audioEl.play().catch(() => showToast('Tap again to play audio', 'error'));
+      if (state.activeAudioId === msgId && state.activeAudio) {
+        if (state.activeAudio.paused) {
+          state.activeAudio.play();
+          updateAudioPlayerUI(msgId, true, state.activeAudio.currentTime / (state.activeAudio.duration || msg.duration || 1), state.activeAudio.currentTime);
         } else {
-          state.audioEl.pause();
+          state.activeAudio.pause();
+          updateAudioPlayerUI(msgId, false, state.activeAudio.currentTime / (state.activeAudio.duration || msg.duration || 1), state.activeAudio.currentTime);
         }
-        updateVoicePlayerDOM(msgId);
         return;
       }
 
       stopActiveAudio();
+      const audio = new Audio(msg.mediaUrl);
+      audio.playbackRate = state.audioSpeed;
+      state.activeAudio = audio;
+      state.activeAudioId = msgId;
 
-      const audio = new Audio(msg.audioUrl);
-      audio.playbackRate = state.playbackSpeed;
-      state.audioEl = audio;
-      state.playingMsgId = msgId;
+      audio.addEventListener('timeupdate', () => {
+        const dur = Number.isFinite(audio.duration) && audio.duration > 0 ? audio.duration : (msg.duration || 1);
+        updateAudioPlayerUI(msgId, !audio.paused, audio.currentTime / dur, audio.currentTime);
+      });
 
-      const knownDuration = msg.audioDuration || 1;
-      const saved = state.playbackProgress[msgId];
-      if (saved && saved.currentTime > 0 && saved.currentTime < knownDuration - 0.1) {
-        audio.currentTime = saved.currentTime;
-      }
+      audio.addEventListener('ended', () => {
+        updateAudioPlayerUI(msgId, false, 0, msg.duration || 0);
+        state.activeAudio = null;
+        state.activeAudioId = null;
+      });
 
-      audio.ontimeupdate = () => {
-        const dur = isFinite(audio.duration) && audio.duration > 0 ? audio.duration : knownDuration;
-        state.playbackProgress[msgId] = { currentTime: audio.currentTime, duration: dur };
-        updateVoicePlayerDOM(msgId);
-      };
-
-      audio.onended = () => {
-        state.playbackProgress[msgId] = { currentTime: 0, duration: knownDuration };
-        state.playingMsgId = null;
-        state.audioEl = null;
-        updateVoicePlayerDOM(msgId);
-      };
-
-      audio.onerror = () => {
-        showToast('Could not play this voice note format', 'error');
-        stopActiveAudio();
-      };
-
-      audio.play().then(() => updateVoicePlayerDOM(msgId)).catch(() => {
-        showToast('Tap again to play audio', 'error');
-        stopActiveAudio();
+      audio.play().then(() => {
+        updateAudioPlayerUI(msgId, true, 0, 0);
+      }).catch((err) => {
+        console.error('Audio play failed:', err);
+        showToast('Could not play voice note.', 'error');
       });
     }
 
-    function seekVoiceMessage(msgId, ratio) {
-      const msg = state.messages.find(m => m.id === msgId);
-      if (!msg) return;
+    function seekVoicePlayback(msgId, ratio) {
       const clamped = Math.max(0, Math.min(1, ratio));
-      const knownDuration = msg.audioDuration || 1;
-
-      if (state.playingMsgId === msgId && state.audioEl) {
-        const dur = isFinite(state.audioEl.duration) && state.audioEl.duration > 0 ? state.audioEl.duration : knownDuration;
-        state.audioEl.currentTime = clamped * dur;
-        state.playbackProgress[msgId] = { currentTime: clamped * dur, duration: dur };
-        updateVoicePlayerDOM(msgId);
+      if (state.activeAudioId === msgId && state.activeAudio) {
+        const dur = Number.isFinite(state.activeAudio.duration) ? state.activeAudio.duration : 1;
+        state.activeAudio.currentTime = clamped * dur;
       } else {
-        state.playbackProgress[msgId] = { currentTime: clamped * knownDuration, duration: knownDuration };
-        toggleVoicePlay(msgId);
+        toggleVoicePlayback(msgId);
+        setTimeout(() => {
+          if (state.activeAudioId === msgId && state.activeAudio && Number.isFinite(state.activeAudio.duration)) {
+            state.activeAudio.currentTime = clamped * state.activeAudio.duration;
+          }
+        }, 120);
       }
     }
 
-    function cyclePlaybackSpeed(msgId) {
+    function cycleAudioSpeed(msgId) {
       const speeds = [1, 1.5, 2];
-      state.playbackSpeed = speeds[(speeds.indexOf(state.playbackSpeed) + 1) % speeds.length];
-      if (state.audioEl) state.audioEl.playbackRate = state.playbackSpeed;
+      state.audioSpeed = speeds[(speeds.indexOf(state.audioSpeed) + 1) % speeds.length];
+      if (state.activeAudio) state.activeAudio.playbackRate = state.audioSpeed;
       document.querySelectorAll('[data-voice-speed]').forEach(btn => {
-        btn.textContent = `${state.playbackSpeed}x`;
+        btn.textContent = `${state.audioSpeed}x`;
       });
-      if (msgId) updateVoicePlayerDOM(msgId);
     }
 
-    function updateVoicePlayerDOM(msgId) {
-      const player = document.querySelector(`[data-voice-player="${msgId}"]`);
-      if (!player) return;
+    function updateAudioPlayerUI(msgId, isPlaying, progress, currentSec) {
+      const playIcon = document.querySelector(`[data-voice-play-icon="${msgId}"]`);
+      const pauseIcon = document.querySelector(`[data-voice-pause-icon="${msgId}"]`);
+      const barsContainer = document.querySelector(`[data-voice-waveform="${msgId}"]`);
+      const timeLabel = document.querySelector(`[data-voice-time="${msgId}"]`);
 
-      const msg = state.messages.find(m => m.id === msgId);
-      const isPlaying = state.playingMsgId === msgId && state.audioEl && !state.audioEl.paused;
-      const prog = state.playbackProgress[msgId] || { currentTime: 0, duration: msg ? msg.audioDuration : 0 };
-      const totalDur = prog.duration || (msg ? msg.audioDuration : 0) || 1;
-      const pct = Math.max(0, Math.min(1, prog.currentTime / totalDur));
-      const isOutgoing = player.dataset.outgoing === 'true';
-
-      const iconContainer = player.querySelector('[data-voice-play-icon]');
-      if (iconContainer) {
-        iconContainer.innerHTML = isPlaying
-          ? `<svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><rect x="6" y="4" width="4" height="16" rx="1.5"/><rect x="14" y="4" width="4" height="16" rx="1.5"/></svg>`
-          : `<svg class="w-4 h-4 translate-x-[1px]" fill="currentColor" viewBox="0 0 24 24"><polygon points="6 4 20 12 6 20 6 4"/></svg>`;
+      if (playIcon && pauseIcon) {
+        playIcon.classList.toggle('hidden', isPlaying);
+        pauseIcon.classList.toggle('hidden', !isPlaying);
       }
-
-      const bars = player.querySelectorAll('[data-wave-bar]');
-      const activeCount = Math.round(pct * bars.length);
-      bars.forEach((bar, idx) => {
-        bar.className = idx < activeCount
-          ? (isOutgoing ? 'flex-1 rounded-full bg-white transition-colors' : 'flex-1 rounded-full bg-[#FF2E82] transition-colors')
-          : (isOutgoing ? 'flex-1 rounded-full bg-white/40 transition-colors' : 'flex-1 rounded-full bg-[#FFD0E7] transition-colors');
-      });
-
-      const timeEl = player.querySelector('[data-voice-time]');
-      if (timeEl) {
-        timeEl.textContent = prog.currentTime > 0
-          ? `${formatDuration(prog.currentTime)} / ${formatDuration(totalDur)}`
-          : formatDuration(totalDur);
+      if (barsContainer) {
+        const bars = barsContainer.children;
+        const activeCount = Math.round(progress * bars.length);
+        for (let i = 0; i < bars.length; i++) {
+          bars[i].style.opacity = i < activeCount ? '1' : '0.4';
+        }
+      }
+      if (timeLabel && currentSec !== null) {
+        timeLabel.textContent = formatDuration(currentSec);
       }
     }
 
     // =========================================================================
-    // 11. SPECIFIC MESSAGE REPLY & JUMP-TO-PARENT HIGHLIGHT
+    // 11. REPLY & JUMP-TO-MESSAGE LOGIC
     // =========================================================================
-    function startReplyTo(msgId) {
+    function startReplyToMessage(msgId) {
       const msg = state.messages.find(m => m.id === msgId);
       if (!msg) return;
 
+      const senderName = getDisplayNameForEmail(msg.senderEmail, msg.senderName);
       let snippet = msg.text || '';
-      if (msg.type === 'image') {
-        snippet = msg.text ? `Photo: ${msg.text}` : 'Cute Photo 📸';
-      } else if (msg.type === 'voice') {
-        snippet = `Voice note • ${formatDuration(msg.audioDuration || 0)}`;
-      }
+      if (msg.mediaType === 'image') snippet = msg.text ? `📸 ${msg.text}` : '📸 Photo';
+      if (msg.mediaType === 'voice') snippet = `🎙️ Voice note (${formatDuration(msg.duration)})`;
 
-      const authorName = getSenderLabel(msg.senderUid, msg.senderName);
       state.replyingTo = {
         id: msg.id,
-        senderUid: msg.senderUid || '',
-        senderName: authorName,
+        senderUid: msg.senderUid,
+        senderName,
         snippet: snippet.slice(0, 90),
-        mediaType: msg.type,
-        duration: msg.audioDuration || null,
-        imageThumb: msg.imageThumb || null
+        mediaType: msg.mediaType || 'text',
+        duration: msg.duration || 0,
+        imageThumb: msg.mediaType === 'image' ? (msg.mediaUrl || '') : ''
       };
 
-      dom.replyPreviewAuthor.textContent = authorName;
-      dom.replyPreviewSnippet.textContent = state.replyingTo.snippet;
+      dom.replyBannerSender.textContent = `Replying to ${senderName}`;
+      dom.replyBannerSnippet.textContent = state.replyingTo.snippet;
       if (state.replyingTo.imageThumb) {
-        dom.replyPreviewThumb.src = state.replyingTo.imageThumb;
-        dom.replyPreviewThumb.classList.remove('hidden');
+        dom.replyBannerThumb.src = state.replyingTo.imageThumb;
+        dom.replyBannerThumb.classList.remove('hidden');
       } else {
-        dom.replyPreviewThumb.classList.add('hidden');
+        dom.replyBannerThumb.classList.add('hidden');
       }
-      dom.replyPreviewBar.classList.remove('hidden');
+      dom.replyBanner.classList.remove('hidden');
       dom.messageInput.focus();
     }
 
     function clearReplyState() {
       state.replyingTo = null;
-      dom.replyPreviewBar.classList.add('hidden');
+      dom.replyBanner.classList.add('hidden');
+      dom.replyBannerThumb.src = '';
     }
 
-    function jumpToMessage(targetMsgId) {
-      const findAndFlash = () => {
-        const el = document.querySelector(`[data-message-id="${targetMsgId}"]`);
-        if (!el) return false;
-        el.scrollIntoView({ behavior: 'smooth', block: 'center' });
-        const bubble = el.querySelector('[data-bubble-card]') || el;
-        bubble.classList.remove('message-highlight-ring');
-        void bubble.offsetWidth; // trigger CSS reflow
-        bubble.classList.add('message-highlight-ring');
-        setTimeout(() => bubble.classList.remove('message-highlight-ring'), 1850);
-        return true;
-      };
-
-      if (!findAndFlash()) {
-        if (state.searchQuery) {
-          state.searchQuery = '';
-          dom.searchInput.value = '';
-          renderSearchUI();
-          renderMessages();
-          setTimeout(() => {
-            if (!findAndFlash()) showToast('Original message was deleted', 'info');
-          }, 60);
-        } else {
-          showToast('Original message was deleted', 'info');
-        }
+    function jumpToMessage(msgId) {
+      const target = document.querySelector(`[data-message-id="${CSS.escape(msgId)}"]`);
+      if (!target) {
+        showToast('Original message was deleted.', 'info');
+        return;
+      }
+      target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      const bubble = target.querySelector('[data-bubble-card]');
+      if (bubble) {
+        bubble.classList.remove('animate-highlight-pulse');
+        void bubble.offsetWidth;
+        bubble.classList.add('animate-highlight-pulse');
       }
     }
 
     // =========================================================================
-    // 12. RENDERING FUNCTIONS (HEADER, SEARCH, MESSAGES)
+    // 12. MESSAGE RENDERER
     // =========================================================================
-    function renderHeader() {
-      const partnerName = getPartnerDisplayName();
-      dom.headerPartnerName.textContent = partnerName;
-      dom.headerPartnerEmoji.textContent = getPartnerAvatar();
-      dom.messageInput.placeholder = `Message ${partnerName}...`;
-    }
-
-    function renderSearchUI() {
-      const q = state.searchQuery.trim();
-      if (q) {
-        dom.clearSearchBtn.classList.remove('hidden');
-        dom.searchCountBadge.classList.remove('hidden');
-      } else {
-        dom.clearSearchBtn.classList.add('hidden');
-        dom.searchCountBadge.classList.add('hidden');
-      }
-    }
-
-    function renderMessages() {
+    function renderMessages(shouldScroll = false) {
+      if (!state.user) return;
+      const myUid = state.user.uid;
       const q = state.searchQuery.trim().toLowerCase();
+
       const filtered = q
-        ? state.messages.filter((m) => {
-            const author = getSenderLabel(m.senderUid, m.senderName);
-            const hay = `${m.text || ''} ${author} ${m.replyTo?.snippet || ''} ${m.type === 'voice' ? 'voice note audio' : ''} ${m.type === 'image' ? 'image photo pic' : ''}`.toLowerCase();
-            return hay.includes(q);
-          })
+        ? state.messages.filter(m => (m.text || '').toLowerCase().includes(q))
         : state.messages;
 
       if (q) {
-        dom.searchCountBadge.textContent = `${filtered.length} found`;
+        dom.searchCount.textContent = `${filtered.length} found`;
+        dom.searchCount.classList.remove('hidden');
+      } else {
+        dom.searchCount.classList.add('hidden');
       }
 
       if (filtered.length === 0) {
-        if (q) {
-          dom.messagesViewport.innerHTML = `
-            <div class="h-full flex flex-col items-center justify-center text-center px-6 py-16">
-              <div class="w-14 h-14 rounded-full bg-white border-2 border-[#FFD0E7] flex items-center justify-center text-2xl mb-3 shadow-sm">🔍</div>
-              <p class="font-display text-base font-bold text-[#4A1533]">No messages match "${escapeHtml(state.searchQuery.trim())}"</p>
-              <p class="text-xs font-medium text-[#7D3B5E] mt-1">Try another word or clear search.</p>
+        dom.messagesList.innerHTML = `
+          <div class="my-auto flex flex-col items-center justify-center text-center py-12 px-4">
+            <div class="px-6 py-5 rounded-3xl bg-white/85 backdrop-blur-md border-2 border-[#FFD0E7] shadow-md max-w-xs">
+              <div class="text-4xl mb-2">${q ? '🔍' : '🦊💕🐼'}</div>
+              <p class="font-display font-bold text-base text-[#4A1533]">
+                ${q ? 'No matching messages' : 'Start your private conversation 💕'}
+              </p>
+              <p class="text-xs font-semibold text-[#9B597B] mt-1">
+                ${q ? 'Try a different keyword.' : 'Send a sweet text, photo, or voice note below.'}
+              </p>
             </div>
-          `;
-        } else {
-          dom.messagesViewport.innerHTML = `
-            <div class="h-full flex flex-col items-center justify-center text-center px-6 py-12 max-w-sm mx-auto">
-              <div class="w-16 h-16 rounded-full glossy-pink flex items-center justify-center text-white mb-4 animate-gentle-bob shadow-[0_10px_28px_rgba(255,46,130,0.35)]">
-                <svg class="w-8 h-8" viewBox="0 0 24 24" fill="currentColor">
-                  <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
-                </svg>
-              </div>
-              <p class="font-display text-lg font-bold text-[#4A1533]">Start your private conversation 💕</p>
-            </div>
-          `;
-        }
+          </div>
+        `;
         return;
       }
 
-      let lastDateStr = '';
-      let prevUid = null;
-      let prevTime = 0;
-      const myUid = state.currentUser?.uid || '';
       const htmlParts = [];
+      let lastDateStr = '';
 
-      filtered.forEach((msg) => {
-        const dateStr = formatDateDivider(msg.createdAt || Date.now());
+      filtered.forEach((msg, idx) => {
+        const isOutgoing = msg.senderUid === myUid;
+        const dateStr = new Date(msg.createdAt || Date.now()).toDateString();
+
         if (dateStr !== lastDateStr) {
           lastDateStr = dateStr;
-          prevUid = null;
           htmlParts.push(`
-            <div class="flex items-center justify-center my-5">
-              <span class="px-3.5 py-1 rounded-full bg-white/85 backdrop-blur-md border border-[#FFD0E7] text-[11px] font-bold text-[#7D3B5E] shadow-sm">${escapeHtml(dateStr)}</span>
+            <div class="flex justify-center my-4">
+              <span class="px-3.5 py-1 rounded-full bg-white/85 backdrop-blur-sm border border-[#FFD0E7] text-[11px] font-extrabold text-[#9B597B] shadow-sm">
+                ${escapeHtml(formatDateDivider(msg.createdAt || Date.now()))}
+              </span>
             </div>
           `);
         }
 
-        const isOutgoing = isMessageFromCurrentUser(msg);
-        const senderLabel = getSenderLabel(msg.senderUid, msg.senderName);
-        const senderAvatar = getSenderAvatar(msg);
-        const senderKey = msg.senderUid || msg.senderEmail || msg.senderName;
-        const isGrouped = prevUid === senderKey && ((msg.createdAt || 0) - prevTime) < 180000;
-        prevUid = senderKey;
-        prevTime = msg.createdAt || 0;
+        const prev = idx > 0 ? filtered[idx - 1] : null;
+        const isGrouped = prev &&
+          prev.senderUid === msg.senderUid &&
+          new Date(prev.createdAt || 0).toDateString() === dateStr &&
+          ((msg.createdAt || 0) - (prev.createdAt || 0)) < 180000;
 
-        // Quoted Reply Block inside Bubble
+        const senderLabel = getDisplayNameForEmail(msg.senderEmail, msg.senderName);
+        const senderAvatar = getAvatarForEmail(msg.senderEmail);
+
+        // Quoted Reply Preview
         let replyHtml = '';
         if (msg.replyTo && msg.replyTo.id) {
-          const badgeIcon = msg.replyTo.mediaType === 'voice'
-            ? '<span>🎙️</span>'
-            : msg.replyTo.mediaType === 'image'
-              ? '<span>📸</span>'
-              : '<span>💬</span>';
-          const replyAuthor = getSenderLabel(msg.replyTo.senderUid, msg.replyTo.senderName);
-
           replyHtml = `
             <button
               type="button"
@@ -2078,110 +1543,96 @@
               class="w-full text-left mb-2 px-3 py-2 rounded-2xl flex items-center gap-2 border-l-4 transition-all ${
                 isOutgoing
                   ? 'bg-white/20 hover:bg-white/30 border-white text-white'
-                  : 'bg-[#FFF5FA] hover:bg-[#FFE8F3] border-[#FF4D94] text-[#4A1533]'
+                  : 'bg-white/80 hover:bg-white border-[#FF2E82] text-[#4A1533]'
               }"
             >
-              ${msg.replyTo.imageThumb ? `<img src="${msg.replyTo.imageThumb}" class="w-8 h-8 rounded-lg object-cover shrink-0 border border-white/60 shadow-sm" alt="Quoted preview"/>` : ''}
+              ${msg.replyTo.imageThumb ? `<img src="${escapeHtml(msg.replyTo.imageThumb)}" alt="" class="w-8 h-8 rounded-lg object-cover shrink-0" />` : ''}
               <div class="min-w-0 flex-1">
-                <p class="text-[11px] font-bold truncate ${isOutgoing ? 'text-white' : 'text-[#FF2E82]'}">${escapeHtml(replyAuthor)}</p>
-                <p class="text-[11px] font-medium truncate flex items-center gap-1 ${isOutgoing ? 'text-white/90' : 'text-[#7D3B5E]'}">
-                  ${badgeIcon}
-                  <span class="truncate">${escapeHtml(msg.replyTo.snippet || 'Message')}</span>
-                </p>
+                <p class="text-[10px] font-extrabold opacity-90 truncate">${escapeHtml(msg.replyTo.senderName || 'Message')}</p>
+                <p class="text-xs font-semibold opacity-85 truncate">${escapeHtml(msg.replyTo.snippet || '')}</p>
               </div>
             </button>
           `;
         }
 
-        // Message Media / Text Body
+        // Message Body (Text / Image / Voice)
         let bodyHtml = '';
-        if (msg.type === 'image' && msg.imageUrl) {
+        if (msg.mediaType === 'image' && msg.mediaUrl) {
           bodyHtml = `
-            <div class="space-y-2">
-              <button type="button" data-open-lightbox="${escapeHtml(msg.id)}" class="block overflow-hidden rounded-2xl border-2 ${isOutgoing ? 'border-white/40' : 'border-[#FFD0E7]'} group/img relative shadow-sm">
-                <img src="${msg.imageUrl}" alt="Shared photo" class="max-h-72 w-auto max-w-full object-cover rounded-xl transition-transform duration-200 group-hover/img:scale-[1.02]" loading="lazy" />
-              </button>
-              ${msg.text ? `<p class="text-sm font-medium leading-relaxed whitespace-pre-wrap break-words pt-0.5">${escapeHtml(msg.text)}</p>` : ''}
+            <div class="space-y-1.5">
+              <img
+                src="${escapeHtml(msg.mediaUrl)}"
+                alt="Shared photo"
+                data-lightbox-src="${escapeHtml(msg.mediaUrl)}"
+                class="max-w-[240px] sm:max-w-[280px] max-h-72 rounded-2xl object-cover cursor-pointer border border-white/40 hover:brightness-95 transition"
+              />
+              ${msg.text ? `<p class="text-sm font-semibold whitespace-pre-wrap break-words leading-relaxed">${escapeHtml(msg.text)}</p>` : ''}
             </div>
           `;
-        } else if (msg.type === 'voice' && msg.audioUrl) {
-          const bars = Array.isArray(msg.waveform) && msg.waveform.length > 0
-            ? msg.waveform
-            : Array.from({ length: WAVEFORM_BARS }, () => 0.35);
-          const isPlaying = state.playingMsgId === msg.id && state.audioEl && !state.audioEl.paused;
-          const prog = state.playbackProgress[msg.id] || { currentTime: 0, duration: msg.audioDuration || 0 };
-          const totalDur = prog.duration || msg.audioDuration || 1;
-          const pct = Math.max(0, Math.min(1, prog.currentTime / totalDur));
-          const activeCount = Math.round(pct * bars.length);
-
+        } else if (msg.mediaType === 'voice' && msg.mediaUrl) {
+          const barHeights = [8, 16, 12, 22, 14, 20, 10, 24, 15, 18, 11, 20, 14, 10, 16, 9];
           bodyHtml = `
-            <div data-voice-player="${escapeHtml(msg.id)}" data-outgoing="${isOutgoing}" class="flex items-center gap-2.5 min-w-[225px] sm:min-w-[265px] py-0.5">
+            <div class="flex items-center gap-2.5 min-w-[210px] sm:min-w-[240px] py-0.5">
               <button
                 type="button"
                 data-voice-toggle="${escapeHtml(msg.id)}"
-                class="w-10 h-10 rounded-full flex items-center justify-center shrink-0 relative bouncy ${
-                  isOutgoing ? 'bg-white text-[#FF2E82] shadow-md' : 'glossy-pink text-white'
+                class="w-9 h-9 rounded-full flex items-center justify-center shrink-0 transition-transform bouncy ${
+                  isOutgoing ? 'bg-white text-[#E61E72]' : 'glossy-pink text-white'
                 }"
-                aria-label="Play or pause voice note"
+                aria-label="Play voice note"
               >
-                <span data-voice-play-icon>
-                  ${isPlaying
-                    ? `<svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><rect x="6" y="4" width="4" height="16" rx="1.5"/><rect x="14" y="4" width="4" height="16" rx="1.5"/></svg>`
-                    : `<svg class="w-4 h-4 translate-x-[1px]" fill="currentColor" viewBox="0 0 24 24"><polygon points="6 4 20 12 6 20 6 4"/></svg>`
-                  }
-                </span>
-                <span class="absolute -top-1 -right-1 text-[10px] leading-none">💗</span>
+                <svg data-voice-play-icon="${escapeHtml(msg.id)}" class="w-4 h-4 ml-0.5" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                <svg data-voice-pause-icon="${escapeHtml(msg.id)}" class="w-4 h-4 hidden" fill="currentColor" viewBox="0 0 24 24"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>
               </button>
 
-              <div class="flex-1 min-w-0 space-y-1">
-                <div data-voice-seek="${escapeHtml(msg.id)}" class="h-7 flex items-center gap-[2px] cursor-pointer py-1" title="Click waveform to seek">
-                  ${bars.map((amp, i) => {
-                    const h = Math.max(22, Math.min(100, Math.round(amp * 100)));
-                    const barColor = i < activeCount
-                      ? (isOutgoing ? 'bg-white' : 'bg-[#FF2E82]')
-                      : (isOutgoing ? 'bg-white/40' : 'bg-[#FFD0E7]');
-                    return `<div data-wave-bar class="flex-1 rounded-full ${barColor} transition-colors" style="height:${h}%"></div>`;
-                  }).join('')}
+              <div class="flex-1 flex flex-col gap-1">
+                <div
+                  data-voice-waveform="${escapeHtml(msg.id)}"
+                  data-voice-seek="${escapeHtml(msg.id)}"
+                  class="flex items-center gap-[3px] h-7 cursor-pointer"
+                >
+                  ${barHeights.map(h => `
+                    <span
+                      class="flex-1 rounded-full ${isOutgoing ? 'bg-white' : 'bg-[#E61E72]'}"
+                      style="height:${h}px; opacity:0.4;"
+                    ></span>
+                  `).join('')}
                 </div>
-                <div class="flex items-center justify-between text-[10px] font-mono font-bold tabular-nums ${isOutgoing ? 'text-white/90' : 'text-[#7D3B5E]'}">
-                  <span data-voice-time>${prog.currentTime > 0 ? `${formatDuration(prog.currentTime)} / ${formatDuration(totalDur)}` : formatDuration(totalDur)}</span>
+                <div class="flex items-center justify-between text-[10px] font-extrabold opacity-85">
+                  <span data-voice-time="${escapeHtml(msg.id)}" class="tabular-nums">${formatDuration(msg.duration || 0)}</span>
                   <button
                     type="button"
                     data-voice-speed="${escapeHtml(msg.id)}"
-                    class="px-2 py-0.5 rounded-full font-sans font-bold text-[10px] transition-colors ${
-                      isOutgoing ? 'bg-white/25 hover:bg-white/35 text-white' : 'bg-[#FFE8F3] hover:bg-[#FFD0E7] text-[#DB1969]'
-                    }"
-                    title="Change playback speed"
-                  >${state.playbackSpeed}x</button>
+                    class="px-1.5 py-0.5 rounded-full ${isOutgoing ? 'bg-white/25 text-white' : 'bg-white/80 text-[#C2105B]'}"
+                  >${state.audioSpeed}x</button>
                 </div>
               </div>
             </div>
           `;
         } else {
-          bodyHtml = `<p class="text-sm font-medium leading-relaxed whitespace-pre-wrap break-words">${escapeHtml(msg.text || '')}</p>`;
+          bodyHtml = `<p class="text-sm font-semibold whitespace-pre-wrap break-words leading-relaxed">${escapeHtml(msg.text || '')}</p>`;
         }
 
-        // Love Reactions Pill Row
-        const reactionsObj = msg.reactions || {};
-        const reactionEntries = Object.entries(reactionsObj).filter(([, uids]) => Array.isArray(uids) && uids.length > 0);
+        // Reaction Pills
+        const reactionEntries = Object.entries(msg.reactions || {}).filter(([, uids]) => Array.isArray(uids) && uids.length > 0);
         const reactionsHtml = reactionEntries.length > 0
           ? `
-            <div class="flex flex-wrap gap-1.5 mt-1.5 ${isOutgoing ? 'justify-end' : 'justify-start'}">
+            <div class="flex flex-wrap gap-1 mt-1.5 ${isOutgoing ? 'justify-end' : 'justify-start'}">
               ${reactionEntries.map(([emoji, uids]) => {
-                const reacted = uids.includes(myUid);
+                const iReacted = uids.includes(myUid);
                 return `
                   <button
                     type="button"
                     data-react-msg="${escapeHtml(msg.id)}"
-                    data-react-emoji="${emoji}"
-                    class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-bold border shadow-sm bouncy ${
-                      reacted
-                        ? 'bg-[#FFE8F3] border-[#FF4D94] text-[#DB1969]'
-                        : 'bg-white/90 border-[#FFD0E7] text-[#7D3B5E] hover:border-[#FF85C0]'
+                    data-react-emoji="${escapeHtml(emoji)}"
+                    class="px-2 py-0.5 rounded-full text-xs font-extrabold flex items-center gap-1 shadow-sm border transition-transform hover:scale-110 bouncy ${
+                      iReacted
+                        ? 'bg-[#FFE0F0] border-[#FF2E82] text-[#C2105B]'
+                        : 'bg-white/95 border-[#FFD0E7] text-[#4A1533]'
                     }"
                   >
-                    <span>${emoji}</span>
-                    <span class="text-[10px] tabular-nums">${uids.length}</span>
+                    <span>${escapeHtml(emoji)}</span>
+                    <span class="text-[10px]">${uids.length}</span>
                   </button>
                 `;
               }).join('')}
@@ -2189,53 +1640,73 @@
           `
           : '';
 
-        // Hover / Tap Action Toolbar (Reply, Love React, and Delete for own messages only)
+        // Hover / Tap Action Toolbar (Reply, React, Own Delete)
         const toolbarHtml = `
-          <div class="opacity-100 sm:opacity-0 sm:group-hover:opacity-100 focus-within:opacity-100 transition-opacity flex items-center gap-0.5 p-1 rounded-full bg-white/95 backdrop-blur-md border border-[#FFD0E7] shadow-md self-center shrink-0">
-            <button type="button" data-reply-msg="${escapeHtml(msg.id)}" class="p-1.5 rounded-full text-[#7D3B5E] hover:text-[#FF2E82] hover:bg-[#FFE8F3] transition-colors" title="Reply" aria-label="Reply">
-              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
-                <polyline points="9 14 4 9 9 4"/>
-                <path d="M20 20v-7a4 4 0 0 0-4-4H4"/>
-              </svg>
+          <div class="flex items-center gap-1 self-center opacity-85 sm:opacity-0 sm:group-hover:opacity-100 focus-within:opacity-100 transition-opacity shrink-0">
+            <button
+              type="button"
+              data-reply-msg="${escapeHtml(msg.id)}"
+              class="p-1.5 rounded-full bg-white/90 hover:bg-[#FFE0F0] text-[#7D3B5E] hover:text-[#FF2E82] shadow-sm border border-[#FFD0E7] bouncy"
+              title="Reply"
+              aria-label="Reply"
+            >
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 10h10a8 8 0 018 8v2M3 10l6 6m-6-6l6-6"/></svg>
             </button>
+
             <div class="relative">
-              <button type="button" data-toggle-react-menu="${escapeHtml(msg.id)}" class="p-1.5 rounded-full text-[#7D3B5E] hover:text-[#FF2E82] hover:bg-[#FFE8F3] transition-colors" title="React" aria-label="React">
-                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-                  <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
-                </svg>
+              <button
+                type="button"
+                data-toggle-react-menu="${escapeHtml(msg.id)}"
+                class="p-1.5 rounded-full bg-white/90 hover:bg-[#FFE0F0] text-[#7D3B5E] hover:text-[#FF2E82] shadow-sm border border-[#FFD0E7] bouncy"
+                title="React"
+                aria-label="React"
+              >
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M14.828 14.828a4 4 0 01-5.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
               </button>
+
               <div data-react-menu="${escapeHtml(msg.id)}" class="hidden absolute bottom-full mb-2 ${isOutgoing ? 'right-0' : 'left-0'} z-30 flex items-center gap-0.5 p-1.5 rounded-full bg-white/95 border-2 border-[#FFB3D9] shadow-[0_12px_28px_rgba(255,46,130,0.22)]">
                 ${QUICK_REACTIONS.map(emoji => `
                   <button type="button" data-react-msg="${escapeHtml(msg.id)}" data-react-emoji="${emoji}" class="w-7 h-7 rounded-full hover:bg-[#FFE8F3] flex items-center justify-center text-sm transition-transform hover:scale-125">${emoji}</button>
                 `).join('')}
+                <button
+                  type="button"
+                  data-open-custom-emoji="${escapeHtml(msg.id)}"
+                  class="w-7 h-7 rounded-full bg-[#FFF0F7] hover:bg-[#FFD6EB] text-[#FF2E82] flex items-center justify-center text-sm font-extrabold transition-transform hover:scale-110"
+                  title="Pick any emoji"
+                  aria-label="Pick any emoji"
+                >+</button>
               </div>
             </div>
+
             ${isOutgoing ? `
-              <button type="button" data-delete-msg="${escapeHtml(msg.id)}" class="p-1.5 rounded-full text-[#7D3B5E] hover:text-[#FF2E82] hover:bg-[#FFF0F5] transition-colors" title="Delete message" aria-label="Delete message">
-                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-                  <polyline points="3 6 5 6 21 6"/>
-                  <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>
-                </svg>
+              <button
+                type="button"
+                data-delete-msg="${escapeHtml(msg.id)}"
+                class="p-1.5 rounded-full bg-white/90 hover:bg-[#FFE3EE] text-[#9B597B] hover:text-[#E11D48] shadow-sm border border-[#FFD0E7] bouncy"
+                title="Delete"
+                aria-label="Delete"
+              >
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
               </button>
             ` : ''}
           </div>
         `;
 
-        // Outgoing Read Receipt & Timestamp Meta Row
+        // Outgoing Read Receipt Badge
         const seenBadgeHtml = msg.seen === true
           ? `<span class="inline-flex items-center gap-0.5 font-extrabold text-[#FF2E82] drop-shadow-[0_0_6px_rgba(255,46,130,0.38)]" title="Seen">✓✓ Seen</span>`
-          : `<span class="font-bold text-[#A66A8A]/80" title="Sent">✓</span>`;
+          : `<span class="font-bold text-[#7D3B5E]" title="Sent">✓</span>`;
 
         htmlParts.push(`
           <div data-message-id="${escapeHtml(msg.id)}" class="group flex flex-col ${isOutgoing ? 'items-end' : 'items-start'} ${isGrouped ? 'mt-1.5' : 'mt-4'}">
             ${!isGrouped ? `
-              <div class="flex items-center gap-2 mb-1 px-1.5 ${isOutgoing ? 'flex-row-reverse' : ''}">
-                <span class="text-xs font-bold ${isOutgoing ? 'text-[#DB1969]' : 'text-[#4A1533]'}">${escapeHtml(senderLabel)}</span>
-                ${!isOutgoing ? `<span class="text-[10px] font-semibold text-[#A66A8A] tabular-nums">${formatTime(msg.createdAt || Date.now())}</span>` : ''}
+              <div class="inline-flex items-center gap-1.5 mb-1 px-2.5 py-0.5 rounded-full bg-white/85 backdrop-blur-sm shadow-sm ${isOutgoing ? 'flex-row-reverse' : ''}">
+                <span class="text-xs font-bold ${isOutgoing ? 'text-[#C2105B]' : 'text-[#4A1533]'}">${escapeHtml(senderLabel)}</span>
+                ${!isOutgoing ? `<span class="text-[10px] font-semibold text-[#7D3B5E] tabular-nums">${formatTime(msg.createdAt || Date.now())}</span>` : ''}
               </div>
             ` : ''}
 
-            <div class="flex items-end gap-2 max-w-[92%] sm:max-w-[82%] ${isOutgoing ? 'flex-row-reverse' : 'flex-row'}">
+            <div class="flex items-end gap-2 max-w-[94%] sm:max-w-[84%] ${isOutgoing ? 'flex-row-reverse' : 'flex-row'}">
               <div class="w-8 h-8 rounded-full ${isOutgoing ? 'glossy-pink' : 'bg-gradient-to-br from-[#FF85C0] to-[#D946EF]'} flex items-center justify-center text-base text-white shrink-0 shadow-sm border-2 border-white ${isGrouped ? 'opacity-0' : ''}">
                 ${senderAvatar}
               </div>
@@ -2245,17 +1716,19 @@
                   data-bubble-card
                   class="rounded-3xl px-4 py-2.5 transition-all ${
                     isOutgoing
-                      ? 'bg-gradient-to-br from-[#FF75B5] via-[#FF4D94] to-[#FF2E82] text-white rounded-br-md shadow-[0_8px_22px_rgba(255,46,130,0.28)] border border-white/30'
-                      : 'bg-white/92 backdrop-blur-md text-[#4A1533] rounded-bl-md border-2 border-[#FFD0E7] shadow-[0_6px_18px_rgba(255,133,192,0.14)]'
+                      ? 'bg-gradient-to-br from-[#FF4D94] via-[#E61E72] to-[#C2105B] text-white rounded-br-md shadow-[0_8px_22px_rgba(219,25,105,0.34)] border border-white/30'
+                      : 'bg-[#FFD6EB] text-[#4A1533] rounded-bl-md border-2 border-[#FFA8D4] shadow-[0_6px_18px_rgba(255,133,192,0.22)]'
                   }"
                 >
                   ${replyHtml}
                   ${bodyHtml}
                 </div>
                 ${isOutgoing ? `
-                  <div class="flex items-center justify-end gap-1.5 mt-1 px-1.5 text-[10px] tabular-nums">
-                    <span class="font-semibold text-[#A66A8A]">${formatTime(msg.createdAt || Date.now())}</span>
-                    ${seenBadgeHtml}
+                  <div class="flex justify-end mt-1">
+                    <div class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-white/85 backdrop-blur-sm shadow-sm text-[10px] tabular-nums">
+                      <span class="font-semibold text-[#7D3B5E]">${formatTime(msg.createdAt || Date.now())}</span>
+                      ${seenBadgeHtml}
+                    </div>
                   </div>
                 ` : ''}
                 ${reactionsHtml}
@@ -2267,73 +1740,16 @@
         `);
       });
 
-      dom.messagesViewport.innerHTML = htmlParts.join('');
+      dom.messagesList.innerHTML = htmlParts.join('');
+      if (shouldScroll) scrollToBottom(false);
     }
 
     // =========================================================================
-    // 13. COMPOSER SEND, SCROLLING & LIGHTBOX
+    // 13. MODALS & CUSTOM EMOJI PICKER HELPERS
     // =========================================================================
-    async function handleSendComposer() {
-      const text = dom.messageInput.value.trim();
-      const image = state.stagedImage;
-      if (!text && !image) return;
-
-      spawnHeartBurst(dom.sendMessageBtn);
-
-      const replyTo = state.replyingTo ? { ...state.replyingTo } : null;
-      dom.messageInput.value = '';
-      dom.messageInput.style.height = 'auto';
-      clearReplyState();
-      clearStagedImage();
-
-      if (image) {
-        await persistMessage({
-          type: 'image',
-          text,
-          imageUrl: image.dataUrl,
-          imageThumb: image.thumbUrl,
-          imageMeta: { width: image.width, height: image.height, sizeKB: image.sizeKB },
-          replyTo,
-          reactions: {}
-        });
-      } else {
-        await persistMessage({
-          type: 'text',
-          text,
-          replyTo,
-          reactions: {}
-        });
-      }
-    }
-
-    function isViewportNearBottom() {
-      const vp = dom.messagesViewport;
-      return vp.scrollHeight - vp.scrollTop - vp.clientHeight < 140;
-    }
-
-    function scrollToBottom(smooth = true) {
-      requestAnimationFrame(() => {
-        dom.messagesViewport.scrollTo({
-          top: dom.messagesViewport.scrollHeight,
-          behavior: smooth ? 'smooth' : 'auto'
-        });
-      });
-    }
-
-    function openLightbox(msgId) {
-      const msg = state.messages.find(m => m.id === msgId);
-      if (!msg || !msg.imageUrl) return;
-      dom.lightboxImg.src = msg.imageUrl;
-      dom.lightboxSender.textContent = getSenderLabel(msg.senderUid, msg.senderName);
-      dom.lightboxTime.textContent = `${formatDateDivider(msg.createdAt)} at ${formatTime(msg.createdAt)}`;
-      dom.lightboxDownload.href = msg.imageUrl;
-      dom.lightboxDownload.download = `scafu-love-${msg.id.slice(0, 6)}.jpg`;
-      if (msg.text) {
-        dom.lightboxCaption.textContent = msg.text;
-        dom.lightboxCaption.classList.remove('hidden');
-      } else {
-        dom.lightboxCaption.classList.add('hidden');
-      }
+    function openLightbox(src) {
+      dom.lightboxImg.src = src;
+      dom.lightboxDownloadBtn.href = src;
       dom.lightboxModal.classList.remove('hidden');
     }
 
@@ -2342,155 +1758,241 @@
       dom.lightboxImg.src = '';
     }
 
+    function extractFirstGrapheme(rawText) {
+      const trimmed = (rawText || '').trim();
+      if (!trimmed) return '';
+      if (typeof Intl !== 'undefined' && typeof Intl.Segmenter === 'function') {
+        const segmenter = new Intl.Segmenter(undefined, { granularity: 'grapheme' });
+        const first = segmenter.segment(trimmed)[Symbol.iterator]().next().value;
+        return first ? first.segment : '';
+      }
+      return Array.from(trimmed)[0] || '';
+    }
+
+    function openCustomEmojiModal(msgId) {
+      state.pendingReactMsgId = msgId;
+      dom.customEmojiInput.value = '';
+      if (dom.customEmojiGrid.children.length === 0) {
+        dom.customEmojiGrid.innerHTML = EXTRA_EMOJIS.map(emoji => `
+          <button
+            type="button"
+            data-pick-custom-emoji="${emoji}"
+            class="w-9 h-9 rounded-xl hover:bg-[#FFD6EB] flex items-center justify-center text-lg transition-transform hover:scale-125"
+          >${emoji}</button>
+        `).join('');
+      }
+      dom.customEmojiModal.classList.remove('hidden');
+      setTimeout(() => dom.customEmojiInput.focus(), 50);
+    }
+
     // =========================================================================
     // 14. EVENT LISTENERS
     // =========================================================================
 
     // Password Eye Toggle
-    dom.togglePwBtn.addEventListener('click', () => {
-      const isPassword = dom.signinPassword.type === 'password';
-      dom.signinPassword.type = isPassword ? 'text' : 'password';
-      dom.pwEyeOpen.classList.toggle('hidden', isPassword);
-      dom.pwEyeClosed.classList.toggle('hidden', !isPassword);
+    dom.togglePasswordBtn.addEventListener('click', () => {
+      const isHidden = dom.loginPassword.type === 'password';
+      dom.loginPassword.type = isHidden ? 'text' : 'password';
+      dom.eyeIconOpen.classList.toggle('hidden', isHidden);
+      dom.eyeIconClosed.classList.toggle('hidden', !isHidden);
     });
 
-    // Email & Password Sign In Submit
-    dom.signinForm.addEventListener('submit', async (e) => {
+    // Firebase Sign In
+    dom.loginForm.addEventListener('submit', async (e) => {
       e.preventDefault();
-      clearSigninError();
-
-      const email = dom.signinEmail.value.trim();
-      const password = dom.signinPassword.value;
-
-      if (!email || !password) {
-        showSigninError('Please enter both your email and password.');
-        return;
-      }
-
-      dom.signinSubmitBtn.disabled = true;
-      dom.signinSubmitLabel.textContent = 'Signing in...';
+      dom.loginError.classList.add('hidden');
+      dom.loginSubmitBtn.disabled = true;
+      dom.loginSubmitBtn.classList.add('opacity-70');
 
       try {
-        await signInWithEmailAndPassword(auth, email, password);
-        spawnHeartBurst(dom.signinSubmitBtn, '💖');
-        dom.signinPassword.value = '';
+        await signInWithEmailAndPassword(auth, dom.loginEmail.value.trim(), dom.loginPassword.value);
       } catch (err) {
-        console.error('Sign in failed:', err);
-        showSigninError(friendlyAuthError(err.code));
+        console.error('Login error:', err);
+        let friendly = 'Could not sign in. Please check your email and password.';
+        if (err.code === 'auth/invalid-credential' || err.code === 'auth/wrong-password' || err.code === 'auth/user-not-found') {
+          friendly = 'Invalid email or password. Double-check your credentials!';
+        } else if (err.code === 'auth/unauthorized-domain') {
+          friendly = 'This domain is not authorized in Firebase Authentication settings.';
+        } else if (err.code === 'auth/too-many-requests') {
+          friendly = 'Too many attempts. Wait a moment and try again.';
+        }
+        dom.loginError.textContent = friendly;
+        dom.loginError.classList.remove('hidden');
       } finally {
-        dom.signinSubmitBtn.disabled = false;
-        dom.signinSubmitLabel.textContent = 'Sign In';
+        dom.loginSubmitBtn.disabled = false;
+        dom.loginSubmitBtn.classList.remove('opacity-70');
       }
     });
 
     // Sign Out
-    dom.signoutBtn.addEventListener('click', async () => {
+    dom.signOutBtn.addEventListener('click', async () => {
       stopActiveAudio();
-      clearReplyState();
-      clearStagedImage();
+      cleanupSubscriptions();
+      await signOut(auth);
+    });
 
-      if (auth) {
-        try {
-          await signOut(auth);
-          showToast('Signed out safely 💕', 'info');
-        } catch (err) {
-          console.error('Sign out error:', err);
-          showToast('Could not sign out', 'error');
+    // Composer Submit
+    dom.composerForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const text = dom.messageInput.value.trim();
+      if (!text && !state.stagedImage) return;
+
+      dom.messageInput.value = '';
+      dom.messageInput.style.height = 'auto';
+      spawnHeartBurst(dom.sendMessageBtn);
+
+      if (state.stagedImage) {
+        await persistSendMessage({
+          text,
+          mediaType: 'image',
+          mediaUrl: state.stagedImage.dataUrl
+        });
+      } else {
+        await persistSendMessage({
+          text,
+          mediaType: 'text'
+        });
+      }
+    });
+
+    // Auto-grow textarea & Enter to send (Shift+Enter for newline)
+    dom.messageInput.addEventListener('input', () => {
+      dom.messageInput.style.height = 'auto';
+      dom.messageInput.style.height = `${Math.min(dom.messageInput.scrollHeight, 112)}px`;
+    });
+
+    dom.messageInput.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' && !e.shiftKey) {
+        e.preventDefault();
+        dom.composerForm.requestSubmit();
+      }
+    });
+
+    // Paste Image from Clipboard
+    window.addEventListener('paste', (e) => {
+      if (!state.user) return;
+      const items = e.clipboardData?.items || [];
+      for (const item of items) {
+        if (item.type.startsWith('image/')) {
+          const file = item.getAsFile();
+          if (file) {
+            e.preventDefault();
+            handleImageFileSelected(file);
+            break;
+          }
         }
       }
     });
 
-    // Real-time Seen Receipt Triggers when returning to the tab or window
-    window.addEventListener('focus', () => {
-      markPartnerMessagesAsSeen();
+    // Drag & Drop Image onto App Shell
+    let dragCounter = 0;
+    dom.appShell.addEventListener('dragenter', (e) => {
+      e.preventDefault();
+      dragCounter++;
+      dom.dropOverlay.classList.remove('hidden');
     });
-    document.addEventListener('visibilitychange', () => {
-      if (document.visibilityState === 'visible') {
-        markPartnerMessagesAsSeen();
+    dom.appShell.addEventListener('dragover', (e) => e.preventDefault());
+    dom.appShell.addEventListener('dragleave', (e) => {
+      e.preventDefault();
+      dragCounter = Math.max(0, dragCounter - 1);
+      if (dragCounter === 0) dom.dropOverlay.classList.add('hidden');
+    });
+    dom.appShell.addEventListener('drop', (e) => {
+      e.preventDefault();
+      dragCounter = 0;
+      dom.dropOverlay.classList.add('hidden');
+      const file = e.dataTransfer?.files?.[0];
+      if (file && file.type.startsWith('image/')) {
+        handleImageFileSelected(file);
       }
     });
 
-    // Header: Search Drawer Controls
+    // Attach & Cancel Image / Reply
+    dom.attachImageBtn.addEventListener('click', () => dom.imageFileInput.click());
+    dom.imageFileInput.addEventListener('change', (e) => {
+      const file = e.target.files?.[0];
+      if (file) handleImageFileSelected(file);
+    });
+    dom.cancelImageBtn.addEventListener('click', clearStagedImage);
+    dom.cancelReplyBtn.addEventListener('click', clearReplyState);
+
+    // Voice Recording Controls
+    dom.startRecordBtn.addEventListener('click', startVoiceRecording);
+    dom.cancelRecordBtn.addEventListener('click', cancelVoiceRecording);
+    dom.sendRecordBtn.addEventListener('click', stopAndSendRecording);
+
+    // Search Drawer Controls
     dom.toggleSearchBtn.addEventListener('click', () => {
-      dom.searchDrawer.classList.toggle('hidden');
-      if (!dom.searchDrawer.classList.contains('hidden')) {
+      const isHidden = dom.searchDrawer.classList.toggle('hidden');
+      if (!isHidden) {
         dom.searchInput.focus();
       } else {
         state.searchQuery = '';
         dom.searchInput.value = '';
-        renderSearchUI();
-        renderMessages();
+        renderMessages(false);
       }
     });
 
+    dom.searchInput.addEventListener('input', (e) => {
+      state.searchQuery = e.target.value;
+      renderMessages(false);
+    });
+
     dom.closeSearchBtn.addEventListener('click', () => {
+      state.searchQuery = '';
+      dom.searchInput.value = '';
       dom.searchDrawer.classList.add('hidden');
-      state.searchQuery = '';
-      dom.searchInput.value = '';
-      renderSearchUI();
-      renderMessages();
+      renderMessages(false);
     });
 
-    dom.searchInput.addEventListener('input', () => {
-      state.searchQuery = dom.searchInput.value;
-      renderSearchUI();
-      renderMessages();
-    });
-
-    dom.clearSearchBtn.addEventListener('click', () => {
-      state.searchQuery = '';
-      dom.searchInput.value = '';
-      renderSearchUI();
-      renderMessages();
-      dom.searchInput.focus();
-    });
-
-    // Header: Wallpaper Picker Modal
+    // Wallpaper Modal
     dom.openWallpaperBtn.addEventListener('click', () => {
       renderWallpaperPresets();
       dom.wallpaperModal.classList.remove('hidden');
     });
 
     dom.wallpaperPresetsGrid.addEventListener('click', async (e) => {
-      const btn = e.target.closest('[data-select-wallpaper]');
+      const btn = e.target.closest('[data-wallpaper-preset]');
       if (!btn) return;
-      const presetId = btn.dataset.selectWallpaper;
       dom.wallpaperModal.classList.add('hidden');
-      await persistWallpaper({ type: 'preset', value: presetId });
+      await persistWallpaper({ type: 'preset', value: btn.dataset.wallpaperPreset });
     });
 
     dom.uploadWallpaperBtn.addEventListener('click', () => dom.wallpaperFileInput.click());
-    dom.wallpaperFileInput.addEventListener('change', (e) => {
-      if (e.target.files && e.target.files[0]) processWallpaperFile(e.target.files[0]);
+    dom.wallpaperFileInput.addEventListener('change', async (e) => {
+      const file = e.target.files?.[0];
+      dom.wallpaperFileInput.value = '';
+      if (!file || !file.type.startsWith('image/')) return;
+      try {
+        showToast('Compressing wallpaper...');
+        const compressed = await compressImageFile(file, 1080, 270);
+        dom.wallpaperModal.classList.add('hidden');
+        await persistWallpaper({ type: 'image', value: compressed.dataUrl });
+      } catch (err) {
+        console.error(err);
+        showToast('Could not upload wallpaper.', 'error');
+      }
     });
 
-    // Header: Profile & Settings Modal
+    // Profile & Nicknames Modal
     dom.openSettingsBtn.addEventListener('click', () => {
-      dom.settingsUserAvatar.textContent = getMyAvatar();
-      dom.settingsUserEmail.textContent = state.currentUser?.email || '';
-      dom.settingsModeNote.textContent = '🟢 Live Cloud Firestore Sync active';
-      dom.settingsMyName.value = getMyDisplayName();
-      dom.settingsPartnerName.value = getPartnerDisplayName();
+      if (!state.user) return;
+      const myEmail = normalizeEmail(state.user.email);
+      const partnerEmail = getPartnerEmail();
+      dom.settingsMyAvatar.textContent = getAvatarForEmail(myEmail);
+      dom.settingsMyEmail.textContent = myEmail;
+      dom.myNicknameInput.value = getDisplayNameForEmail(myEmail);
+      dom.partnerNicknameInput.value = getDisplayNameForEmail(partnerEmail);
       dom.settingsModal.classList.remove('hidden');
     });
 
     dom.settingsForm.addEventListener('submit', async (e) => {
       e.preventDefault();
-      const myName = dom.settingsMyName.value.trim() || 'Me';
-      const partnerName = dom.settingsPartnerName.value.trim() || 'My Love';
       dom.settingsModal.classList.add('hidden');
-      await persistCoupleSettings(myName, partnerName);
+      await persistNicknames(dom.myNicknameInput.value, dom.partnerNicknameInput.value);
     });
 
-    // Generic Close Modal Buttons
-    document.querySelectorAll('[data-close-modal]').forEach(btn => {
-      btn.addEventListener('click', () => {
-        const modal = document.getElementById(btn.dataset.closeModal);
-        if (modal) modal.classList.add('hidden');
-      });
-    });
-
-    // Delete Confirmation
+    // Delete Confirmation Modal
     dom.confirmDeleteBtn.addEventListener('click', async () => {
       const id = state.pendingDeleteId;
       state.pendingDeleteId = null;
@@ -2498,62 +2000,108 @@
       if (id) await persistDeleteMessage(id);
     });
 
+    // Custom Emoji Picker Modal Actions
+    dom.customEmojiForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const emoji = extractFirstGrapheme(dom.customEmojiInput.value);
+      const msgId = state.pendingReactMsgId;
+      if (!emoji) {
+        showToast('Type or tap an emoji to react!', 'info');
+        return;
+      }
+      state.pendingReactMsgId = null;
+      dom.customEmojiModal.classList.add('hidden');
+      if (msgId) await persistToggleReaction(msgId, emoji, dom.sendMessageBtn);
+    });
+
+    dom.customEmojiGrid.addEventListener('click', async (e) => {
+      const btn = e.target.closest('[data-pick-custom-emoji]');
+      if (!btn) return;
+      const emoji = btn.dataset.pickCustomEmoji;
+      const msgId = state.pendingReactMsgId;
+      state.pendingReactMsgId = null;
+      dom.customEmojiModal.classList.add('hidden');
+      if (msgId && emoji) await persistToggleReaction(msgId, emoji, btn);
+    });
+
     // Lightbox Close
     dom.closeLightboxBtn.addEventListener('click', closeLightbox);
     dom.lightboxModal.addEventListener('click', (e) => {
-      if (e.target === dom.lightboxModal || e.target.id === 'lightbox-stage') closeLightbox();
+      if (e.target === dom.lightboxModal) closeLightbox();
     });
 
-    // Delegated Message Viewport Actions
-    dom.messagesViewport.addEventListener('click', (e) => {
+    // Generic Modal Close Buttons & Backdrop Clicks
+    document.querySelectorAll('[data-close-modal]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const modal = document.getElementById(btn.dataset.closeModal);
+        if (modal) modal.classList.add('hidden');
+      });
+    });
+
+    [dom.wallpaperModal, dom.settingsModal, dom.deleteModal, dom.customEmojiModal].forEach(modal => {
+      modal.addEventListener('click', (e) => {
+        if (e.target === modal) modal.classList.add('hidden');
+      });
+    });
+
+    // Delegated Click Events Inside Messages List
+    dom.messagesList.addEventListener('click', (e) => {
+      // Jump to quoted parent message
       const jumpBtn = e.target.closest('[data-jump-to]');
       if (jumpBtn) {
         jumpToMessage(jumpBtn.dataset.jumpTo);
         return;
       }
 
-      const imgBtn = e.target.closest('[data-open-lightbox]');
-      if (imgBtn) {
-        openLightbox(imgBtn.dataset.openLightbox);
+      // Open photo lightbox
+      const imgEl = e.target.closest('[data-lightbox-src]');
+      if (imgEl) {
+        openLightbox(imgEl.dataset.lightboxSrc);
         return;
       }
 
-      const playBtn = e.target.closest('[data-voice-toggle]');
-      if (playBtn) {
-        toggleVoicePlay(playBtn.dataset.voiceToggle);
+      // Voice play/pause
+      const voiceToggle = e.target.closest('[data-voice-toggle]');
+      if (voiceToggle) {
+        toggleVoicePlayback(voiceToggle.dataset.voiceToggle);
         return;
       }
 
-      const seekBar = e.target.closest('[data-voice-seek]');
-      if (seekBar) {
-        const rect = seekBar.getBoundingClientRect();
-        seekVoiceMessage(seekBar.dataset.voiceSeek, (e.clientX - rect.left) / rect.width);
+      // Voice speed toggle
+      const voiceSpeed = e.target.closest('[data-voice-speed]');
+      if (voiceSpeed) {
+        cycleAudioSpeed(voiceSpeed.dataset.voiceSpeed);
         return;
       }
 
-      const speedBtn = e.target.closest('[data-voice-speed]');
-      if (speedBtn) {
-        cyclePlaybackSpeed(speedBtn.dataset.voiceSpeed);
+      // Voice waveform seek
+      const voiceSeek = e.target.closest('[data-voice-seek]');
+      if (voiceSeek) {
+        const rect = voiceSeek.getBoundingClientRect();
+        const ratio = (e.clientX - rect.left) / rect.width;
+        seekVoicePlayback(voiceSeek.dataset.voiceSeek, ratio);
         return;
       }
 
+      // Start reply
       const replyBtn = e.target.closest('[data-reply-msg]');
       if (replyBtn) {
-        startReplyTo(replyBtn.dataset.replyMsg);
+        startReplyToMessage(replyBtn.dataset.replyMsg);
         return;
       }
 
-      const toggleReact = e.target.closest('[data-toggle-react-menu]');
-      if (toggleReact) {
-        const id = toggleReact.dataset.toggleReactMenu;
+      // Toggle quick reaction menu
+      const toggleReactBtn = e.target.closest('[data-toggle-react-menu]');
+      if (toggleReactBtn) {
+        const targetId = toggleReactBtn.dataset.toggleReactMenu;
         document.querySelectorAll('[data-react-menu]').forEach(m => {
-          if (m.dataset.reactMenu !== id) m.classList.add('hidden');
+          if (m.dataset.reactMenu === targetId) m.classList.toggle('hidden');
+          else m.classList.add('hidden');
         });
-        const menu = document.querySelector(`[data-react-menu="${id}"]`);
-        if (menu) menu.classList.toggle('hidden');
         return;
       }
 
+      // Pick quick reaction or toggle existing reaction pill
       const reactBtn = e.target.closest('[data-react-msg]');
       if (reactBtn) {
         document.querySelectorAll('[data-react-menu]').forEach(m => m.classList.add('hidden'));
@@ -2561,93 +2109,35 @@
         return;
       }
 
+      // Open custom any-emoji modal
+      const customEmojiBtn = e.target.closest('[data-open-custom-emoji]');
+      if (customEmojiBtn) {
+        document.querySelectorAll('[data-react-menu]').forEach(m => m.classList.add('hidden'));
+        openCustomEmojiModal(customEmojiBtn.dataset.openCustomEmoji);
+        return;
+      }
+
+      // Open delete confirmation modal
       const delBtn = e.target.closest('[data-delete-msg]');
       if (delBtn) {
         state.pendingDeleteId = delBtn.dataset.deleteMsg;
         dom.deleteModal.classList.remove('hidden');
         return;
       }
-
-      document.querySelectorAll('[data-react-menu]').forEach(m => m.classList.add('hidden'));
     });
 
-    // Scroll Latest Indicator
-    dom.messagesViewport.addEventListener('scroll', () => {
-      dom.scrollBottomBtn.classList.toggle('hidden', isViewportNearBottom());
-    });
-    dom.scrollBottomBtn.addEventListener('click', () => scrollToBottom(true));
-
-    // Composer Controls
-    dom.cancelReplyBtn.addEventListener('click', clearReplyState);
-    dom.cancelImageBtn.addEventListener('click', clearStagedImage);
-    dom.attachImageBtn.addEventListener('click', () => dom.imageFileInput.click());
-    dom.imageFileInput.addEventListener('change', (e) => {
-      if (e.target.files && e.target.files[0]) processImageFile(e.target.files[0]);
-    });
-
-    dom.messageInput.addEventListener('input', () => {
-      dom.messageInput.style.height = 'auto';
-      dom.messageInput.style.height = Math.min(dom.messageInput.scrollHeight, 128) + 'px';
-    });
-
-    dom.messageInput.addEventListener('keydown', (e) => {
-      if (e.key === 'Enter' && !e.shiftKey) {
-        e.preventDefault();
-        handleSendComposer();
+    // Close open quick-reaction menus when clicking outside
+    document.addEventListener('click', (e) => {
+      if (!e.target.closest('[data-toggle-react-menu]') && !e.target.closest('[data-react-menu]')) {
+        document.querySelectorAll('[data-react-menu]').forEach(m => m.classList.add('hidden'));
       }
-    });
-
-    dom.sendMessageBtn.addEventListener('click', handleSendComposer);
-
-    // Voice Recording Controls
-    dom.startRecordBtn.addEventListener('click', startVoiceRecording);
-    dom.discardRecordBtn.addEventListener('click', () => finishVoiceRecording(false));
-    dom.sendRecordBtn.addEventListener('click', () => finishVoiceRecording(true));
-
-    // Clipboard Paste Images (Ctrl+V / Cmd+V)
-    window.addEventListener('paste', (e) => {
-      if (!state.currentUser || state.isRecording) return;
-      const items = e.clipboardData && e.clipboardData.items;
-      if (!items) return;
-      for (const item of items) {
-        if (item.type && item.type.startsWith('image/')) {
-          const file = item.getAsFile();
-          if (file) {
-            e.preventDefault();
-            processImageFile(file);
-            break;
-          }
-        }
-      }
-    });
-
-    // Drag-and-Drop Image Upload onto Chat Window
-    let dragCounter = 0;
-    dom.chatShell.addEventListener('dragenter', (e) => {
-      e.preventDefault();
-      dragCounter++;
-      if (e.dataTransfer && Array.from(e.dataTransfer.types).includes('Files')) {
-        dom.dropzoneOverlay.classList.remove('hidden');
-      }
-    });
-    dom.chatShell.addEventListener('dragover', (e) => e.preventDefault());
-    dom.chatShell.addEventListener('dragleave', (e) => {
-      e.preventDefault();
-      dragCounter = Math.max(0, dragCounter - 1);
-      if (dragCounter === 0) dom.dropzoneOverlay.classList.add('hidden');
-    });
-    dom.chatShell.addEventListener('drop', (e) => {
-      e.preventDefault();
-      dragCounter = 0;
-      dom.dropzoneOverlay.classList.add('hidden');
-      const file = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
-      if (file) processImageFile(file);
     });
 
     // Escape Key Shortcuts
     window.addEventListener('keydown', (e) => {
       if (e.key === 'Escape') {
         if (!dom.lightboxModal.classList.contains('hidden')) closeLightbox();
+        else if (!dom.customEmojiModal.classList.contains('hidden')) dom.customEmojiModal.classList.add('hidden');
         else if (!dom.wallpaperModal.classList.contains('hidden')) dom.wallpaperModal.classList.add('hidden');
         else if (!dom.settingsModal.classList.contains('hidden')) dom.settingsModal.classList.add('hidden');
         else if (!dom.deleteModal.classList.contains('hidden')) dom.deleteModal.classList.add('hidden');
@@ -2655,11 +2145,32 @@
       }
     });
 
+    // Mark partner messages seen when tab/phone comes back into focus
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState === 'visible') markPartnerMessagesAsSeen();
+    });
+    window.addEventListener('focus', markPartnerMessagesAsSeen);
+
     // =========================================================================
-    // 15. BOOTSTRAP
+    // 15. AUTH STATE OBSERVER & BOOTSTRAP
     // =========================================================================
     initFloatingHearts();
-    initAuthAndApp();
+
+    onAuthStateChanged(auth, (user) => {
+      state.user = user;
+      if (user) {
+        dom.authScreen.classList.add('hidden');
+        dom.appShell.classList.remove('hidden');
+        updateHeaderUI();
+        applyWallpaper();
+        subscribeToFirestore();
+      } else {
+        cleanupSubscriptions();
+        state.messages = [];
+        dom.appShell.classList.add('hidden');
+        dom.authScreen.classList.remove('hidden');
+      }
+    });
   </script>
 </body>
 </html>
